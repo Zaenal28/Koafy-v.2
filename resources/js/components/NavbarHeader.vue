@@ -266,13 +266,17 @@
             id="profile-btn"
             type="button"
             class="icon-btn"
-            :class="{ active: isProfileOpen }"
+            :class="{ active: isProfileOpen, 'profile-logged-in': !!user?.email }"
+            :title="user?.email ? `Hi, ${user.name || user.email}` : 'Akun Pengguna'"
             aria-label="User Account Profile"
             @click.stop="isProfileOpen = !isProfileOpen"
           >
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
             </svg>
+            <span v-if="user?.email" class="profile-greeting-label">
+              Hi, {{ userGreetingName }}
+            </span>
           </button>
 
           <div id="profile-popover" class="profile-popover" :class="{ open: isProfileOpen }">
@@ -356,10 +360,10 @@
 </template>
 
 <script setup>
-import { ref, nextTick, onMounted, onUnmounted } from 'vue';
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { currentLang, setLanguage, t } from '../i18n.js';
 
-defineProps({
+const props = defineProps({
   user: {
     type: Object,
     default: () => ({
@@ -389,6 +393,15 @@ defineProps({
     type: Number,
     default: 0,
   },
+});
+
+const userGreetingName = computed(() => {
+  const fullName = (props.user?.name || '').trim();
+  if (fullName) {
+    return fullName.split(/\s+/)[0];
+  }
+  const email = (props.user?.email || '').trim();
+  return email ? email.split('@')[0] : 'Member';
 });
 
 const emit = defineEmits([

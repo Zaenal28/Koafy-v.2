@@ -471,6 +471,41 @@ button {
   position: relative;
 }
 
+.icon-btn.profile-logged-in {
+  width: auto;
+  min-width: 52px;
+  height: auto;
+  padding: 5px 10px;
+  border-radius: 12px;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--koafy-pink);
+  background-color: #FFF5F9;
+  border: 1px solid #FCE1EE;
+}
+
+.icon-btn.profile-logged-in svg {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn.profile-logged-in:hover,
+.icon-btn.profile-logged-in.active {
+  background-color: #FCE7F3;
+  border-color: #F51487;
+}
+
+.profile-greeting-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.15;
+  max-width: 92px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .profile-popover {
   position: absolute;
   top: calc(100% + 10px);
