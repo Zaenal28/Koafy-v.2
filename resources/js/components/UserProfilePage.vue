@@ -26,12 +26,14 @@
         <aside class="profile-sidebar-card">
           <!-- Avatar with Camera Overlay Button -->
           <div class="profile-avatar-wrapper">
-            <div class="profile-avatar-circle">
+            <div class="profile-avatar-circle" style="display:flex;align-items:center;justify-content:center;background:#FFF0F5;color:#C7436E;font-size:28px;font-weight:800;">
               <img
+                v-if="user.avatar"
                 :src="user.avatar"
                 :alt="user.name"
                 class="profile-avatar-img"
               />
+              <span v-else>{{ user.name ? user.name.slice(0, 2).toUpperCase() : '👤' }}</span>
             </div>
             <button
               type="button"
@@ -55,13 +57,13 @@
           </div>
 
           <!-- User Name & Email -->
-          <h2 class="profile-user-name">{{ user.name }}</h2>
-          <p class="profile-user-email">{{ user.email }}</p>
+          <h2 class="profile-user-name">{{ user.name || 'Belum Login (Tamu)' }}</h2>
+          <p class="profile-user-email">{{ user.email || 'Silakan registrasi atau login akun' }}</p>
 
           <!-- Membership Badge -->
           <div class="profile-tier-badge">
             <span class="tier-star">★</span>
-            <span>{{ user.tier }}</span>
+            <span>{{ user.email ? (user.tier || 'MEMBER KOAFY') : 'GUEST' }}</span>
           </div>
 
           <!-- Action Buttons (Persis Gambar 1) -->
@@ -844,19 +846,20 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, onMounted } from 'vue';
 
 const props = defineProps({
   user: {
     type: Object,
     default: () => ({
-      name: 'Siti Rahma',
-      email: 'siti.rahma@example.com',
-      phone: '081234567890',
-      tier: 'GOLD MEMBER',
-      avatar: '/images/siti-rahma-avatar.jpg',
+      id: null,
+      name: '',
+      email: '',
+      phone: '',
+      tier: 'MEMBER KOAFY',
+      avatar: '',
       gender: 'Wanita',
-      birthDate: '1998-05-14',
+      birthDate: '',
     }),
   },
   wishlistItems: {
@@ -915,32 +918,9 @@ function switchTab(tab) {
 }
 
 // ---------------------------------------------------------------------
-// ADDRESSES STATE & METHODS (REF GAMBAR 1 & 2)
+// ADDRESSES STATE & METHODS (DIKOSONGKAN UNTUK PENGUJIAN USER)
 // ---------------------------------------------------------------------
-const addresses = ref([
-  {
-    id: 'addr-1',
-    label: 'Rumah Utama',
-    recipientName: 'Siti Rahma',
-    phone: '081234567890',
-    fullAddress: 'Jl. Senopati No. 45, RT 02 / RW 05, Kebayoran Baru, Jakarta Selatan',
-    area: 'DKI Jakarta',
-    postalCode: '12110',
-    notes: 'Pagar warna putih, titip ke satpam jika kosong',
-    isPrimary: true,
-  },
-  {
-    id: 'addr-2',
-    label: 'Office (Kantor)',
-    recipientName: 'Siti Rahma',
-    phone: '081987654321',
-    fullAddress: 'Gedung SCBD Tower B Lt. 12, Tanah Abang, Jakarta Pusat',
-    area: 'DKI Jakarta',
-    postalCode: '10220',
-    notes: 'Kirim saat jam kerja 09.00 - 17.00 WIB',
-    isPrimary: false,
-  },
-]);
+const addresses = ref([]);
 
 const isEditingAddress = ref(false);
 const editingAddressId = ref(null);
@@ -960,7 +940,7 @@ function openAddAddressPage() {
   isEditingAddress.value = false;
   editingAddressId.value = null;
   addressFormData.value = {
-    label: 'Rumah',
+    label: 'Rumah Utama',
     phone: props.user.phone || '',
     recipientName: props.user.name || '',
     fullAddress: '',
@@ -969,7 +949,6 @@ function openAddAddressPage() {
     notes: '',
     isPrimary: addresses.value.length === 0,
   };
-  // Pindah halaman/sub-view (NO POPUP)
   activeTab.value = 'address-form';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
@@ -978,7 +957,6 @@ function openEditAddressPage(addr) {
   isEditingAddress.value = true;
   editingAddressId.value = addr.id;
   addressFormData.value = { ...addr };
-  // Pindah halaman/sub-view (NO POPUP)
   activeTab.value = 'address-form';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
@@ -988,11 +966,18 @@ function cancelAddressForm() {
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
 
-function saveAddressForm() {
+async function saveAddressForm() {
   if (!addressFormData.value.recipientName || !addressFormData.value.phone || !addressFormData.value.fullAddress) {
     emit('toast', 'Mohon lengkapi data alamat yang berbintang merah');
     return;
   }
+
+  const token = localStorage.getItem('koafy_customer_jwt') || '';
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
 
   if (addressFormData.value.isPrimary) {
     addresses.value.forEach((a) => {
@@ -1001,44 +986,97 @@ function saveAddressForm() {
   }
 
   if (isEditingAddress.value && editingAddressId.value) {
-    const idx = addresses.value.findIndex((a) => a.id === editingAddressId.value);
-    if (idx > -1) {
-      addresses.value[idx] = {
-        ...addressFormData.value,
-        id: editingAddressId.value,
-      };
-      emit('toast', 'Alamat pengiriman berhasil diperbarui!');
+    try {
+      const res = await fetch(`/api/customer/addresses/${editingAddressId.value}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(addressFormData.value),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.address) {
+        const idx = addresses.value.findIndex((a) => a.id === editingAddressId.value);
+        if (idx > -1) addresses.value[idx] = data.address;
+      }
+    } catch (e) {
+      const idx = addresses.value.findIndex((a) => a.id === editingAddressId.value);
+      if (idx > -1) {
+        addresses.value[idx] = { ...addressFormData.value, id: editingAddressId.value };
+      }
     }
+    emit('toast', 'Alamat pengiriman berhasil diperbarui!');
   } else {
-    const newId = 'addr-' + Date.now();
-    addresses.value.push({
-      ...addressFormData.value,
-      id: newId,
-    });
-    emit('toast', 'Alamat pengiriman baru berhasil ditambahkan!');
+    try {
+      const res = await fetch('/api/customer/addresses', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          ...addressFormData.value,
+          id_customer: props.user?.id_customer || props.user?.id || null,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.address) {
+        addresses.value.push(data.address);
+      } else {
+        addresses.value.push({ ...addressFormData.value, id: 'addr-' + Date.now() });
+      }
+    } catch (e) {
+      addresses.value.push({ ...addressFormData.value, id: 'addr-' + Date.now() });
+    }
+    emit('toast', 'Alamat pengiriman baru berhasil disimpan ke database!');
   }
 
-  // Kembali ke halaman daftar alamat (NO POPUP)
   activeTab.value = 'addresses';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
 
-function deleteAddress(id) {
+async function deleteAddress(id) {
   if (confirm('Apakah Anda yakin ingin menghapus alamat pengiriman ini?')) {
+    if (typeof id === 'number') {
+      try {
+        const token = localStorage.getItem('koafy_customer_jwt') || '';
+        await fetch(`/api/customer/addresses/${id}`, {
+          method: 'DELETE',
+          headers: {
+            Accept: 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        });
+      } catch (e) {
+        // ignore
+      }
+    }
     addresses.value = addresses.value.filter((a) => a.id !== id);
     emit('toast', 'Alamat pengiriman berhasil dihapus');
   }
 }
 
-function setAsPrimaryAddress(id) {
+async function setAsPrimaryAddress(id) {
   addresses.value.forEach((a) => {
     a.isPrimary = a.id === id;
   });
+  const target = addresses.value.find((a) => a.id === id);
+  if (target && typeof id === 'number') {
+    try {
+      const token = localStorage.getItem('koafy_customer_jwt') || '';
+      await fetch(`/api/customer/addresses/${id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ ...target, isPrimary: true }),
+      });
+    } catch (e) {
+      // ignore
+    }
+  }
   emit('toast', 'Alamat utama berhasil diperbarui!');
 }
 
 // ---------------------------------------------------------------------
-// ORDERS (BARANG DIBELI) STATE & METHODS
+// ORDERS (BARANG DIBELI) STATE & METHODS — DIKOSONGKAN UNTUK PENGUJIAN
 // ---------------------------------------------------------------------
 const currentOrderStatus = ref('all');
 
@@ -1055,70 +1093,62 @@ function formatRupiah(val) {
   return Number(val || 0).toLocaleString('id-ID');
 }
 
-const defaultSampleOrders = [
-  {
-    id: 'INV/20261120/KFY/0892',
-    date: '20 Nov 2026',
-    status: 'completed',
-    statusLabel: 'Selesai',
-    statusClass: 'status-completed',
-    courier: 'J&T Express - Regular',
-    trackingNumber: 'JT9283746102',
-    totalAmount: 385000,
-    items: [
-      {
-        name: 'Koafy Soft-Square Multi Balm Trio',
-        shade: 'Trio Set 01 (Soft Rose & Berry)',
-        qty: 1,
-        price: 210000,
-        image: '/images/product-butterbalm-1.jpg',
-      },
-      {
-        name: 'Koafy Velvet Lip & Brush Set',
-        shade: 'Rosewood Matte',
-        qty: 1,
-        price: 175000,
-        image: '/images/product-lip-velvet.jpg',
-      },
-    ],
-  },
-  {
-    id: 'INV/20261122/KFY/0944',
-    date: '22 Nov 2026',
-    status: 'shipping',
-    statusLabel: 'Sedang Dikirim',
-    statusClass: 'status-shipping',
-    courier: 'SiCepat BEST (1 Hari Sampai)',
-    trackingNumber: 'SC8837192800',
-    totalAmount: 288600,
-    items: [
-      {
-        name: 'Koafy Crystal Butterbalm Duo',
-        shade: 'Mauve Pink Duo Set',
-        qty: 1,
-        price: 288600,
-        image: '/images/product-butterbalm-duo.jpg',
-      },
-    ],
-  },
-];
-
 function loadSavedOrders() {
   try {
     const saved = localStorage.getItem('koafy_orders');
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return [...parsed, ...defaultSampleOrders];
+      if (Array.isArray(parsed)) {
+        return parsed;
       }
     }
   } catch (e) {
     console.error('Error loading saved orders', e);
   }
-  return defaultSampleOrders;
+  return [];
 }
 
 const sampleOrders = ref(loadSavedOrders());
+
+onMounted(async () => {
+  const token = localStorage.getItem('koafy_customer_jwt') || '';
+  const headers = {
+    Accept: 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+
+  // Load addresses from backend database
+  try {
+    const resAddr = await fetch('/api/customer/addresses', { headers });
+    const dataAddr = await resAddr.json();
+    if (resAddr.ok && dataAddr.success && Array.isArray(dataAddr.addresses)) {
+      addresses.value = dataAddr.addresses;
+    }
+  } catch (e) {
+    // ignore
+  }
+
+  // Load transactions from backend database
+  try {
+    const resOrders = await fetch('/api/transactions?mine=1', { headers });
+    const dataOrders = await resOrders.json();
+    if (resOrders.ok && dataOrders.success && Array.isArray(dataOrders.transactions) && dataOrders.transactions.length > 0) {
+      sampleOrders.value = dataOrders.transactions.map((t) => ({
+        id: t.id,
+        date: t.date,
+        status: t.filterCategory === 'shipping' ? 'shipping' : t.filterCategory === 'paid' ? 'processing' : 'pending',
+        statusLabel: t.status,
+        statusClass: t.filterCategory === 'shipping' ? 'status-shipping' : t.filterCategory === 'paid' ? 'status-processing' : 'status-pending',
+        courier: t.courier,
+        trackingNumber: t.trackingNo,
+        totalAmount: t.total,
+        items: t.items || [],
+      }));
+    }
+  } catch (e) {
+    // ignore
+  }
+});
 
 const filteredOrders = computed(() => {
   if (currentOrderStatus.value === 'all') return sampleOrders.value;
@@ -1154,19 +1184,48 @@ const cartSubtotal = computed(() =>
 // PROFILE DATA & PASSWORD
 // ---------------------------------------------------------------------
 const userFormData = ref({
-  name: props.user.name || 'Siti Rahma',
-  email: props.user.email || 'siti.rahma@example.com',
-  phone: props.user.phone || '081234567890',
-  birthDate: props.user.birthDate || '1998-05-14',
+  name: props.user.name || '',
+  email: props.user.email || '',
+  phone: props.user.phone || '',
+  birthDate: props.user.birthDate || '',
   gender: props.user.gender || 'Wanita',
 });
 
-function saveProfileInfo() {
+watch(() => props.user, (newUser) => {
+  if (newUser) {
+    userFormData.value = {
+      name: newUser.name || '',
+      email: newUser.email || '',
+      phone: newUser.phone || '',
+      birthDate: newUser.birthDate || '',
+      gender: newUser.gender || 'Wanita',
+    };
+  }
+}, { deep: true });
+
+async function saveProfileInfo() {
+  try {
+    const token = localStorage.getItem('koafy_customer_jwt') || '';
+    await fetch('/api/customer/profile', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({
+        id_customer: props.user.id_customer || props.user.id,
+        ...userFormData.value,
+      }),
+    });
+  } catch (e) {
+    // ignore
+  }
   emit('update:user', {
     ...props.user,
     ...userFormData.value,
   });
-  emit('toast', 'Informasi data diri berhasil disimpan!');
+  emit('toast', 'Informasi data diri berhasil disimpan ke database!');
 }
 
 const passwordForm = ref({

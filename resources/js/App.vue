@@ -7,11 +7,14 @@
       :user="currentUser"
       :wishlist-count="wishlistItems.length"
       :cart-count="cartTotalQty"
+      :orders-count="ordersCount"
       :claimed-vouchers-count="claimedVouchersCount"
       @open-drawer="openDrawer"
       @open-auth="openAuthPage('login')"
+      @open-register="openAuthPage('register')"
       @open-admin="openAdminPage"
       @open-profile="openUserProfile"
+      @logout="handleLogout"
       @toast="showToast"
     />
 
@@ -215,20 +218,37 @@ import AboutPage from './components/AboutPage.vue';
 import CheckoutPage from './components/CheckoutPage.vue';
 
 const defaultUser = {
-  name: 'Siti Rahma',
-  email: 'siti.rahma@example.com',
-  phone: '081234567890',
-  tier: 'GOLD MEMBER',
-  avatar: '/images/siti-rahma-avatar.jpg',
+  id: null,
+  id_customer: null,
+  name: '',
+  email: '',
+  phone: '',
+  tier: 'MEMBER KOAFY',
+  avatar: '',
   gender: 'Wanita',
-  birthDate: '1998-05-14',
+  birthDate: '',
+  isLoggedIn: false,
 };
 
-const currentUser = ref(JSON.parse(localStorage.getItem('koafy_user') || 'null') || defaultUser);
+// Bersihkan data dummy lama (Siti Rahma / koafy_user) agar pengujian mulai dari kosong
+if (!localStorage.getItem('koafy_clean_test_v1')) {
+  localStorage.removeItem('koafy_user');
+  localStorage.removeItem('koafy_orders');
+  localStorage.removeItem('koafy_customer_jwt');
+  localStorage.removeItem('koafy_customer_session');
+  localStorage.setItem('koafy_clean_test_v1', 'true');
+}
+
+const currentUser = ref(JSON.parse(localStorage.getItem('koafy_customer_session') || 'null') || { ...defaultUser });
 const userProfileTab = ref('addresses');
+const ordersCount = ref(0);
 
 watch(currentUser, (val) => {
-  localStorage.setItem('koafy_user', JSON.stringify(val));
+  if (val && val.email) {
+    localStorage.setItem('koafy_customer_session', JSON.stringify(val));
+  } else {
+    localStorage.removeItem('koafy_customer_session');
+  }
 }, { deep: true });
 
 const activeNav = ref('home');
@@ -302,9 +322,36 @@ function syncRouteFromPath() {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   syncRouteFromPath();
   window.addEventListener('popstate', syncRouteFromPath);
+
+  // Sync user & orders count if JWT token is present
+  const token = localStorage.getItem('koafy_customer_jwt');
+  if (token) {
+    try {
+      const resMe = await fetch('/api/auth/me', {
+        headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+      });
+      const dataMe = await resMe.json();
+      if (resMe.ok && dataMe.success && dataMe.user) {
+        currentUser.value = { ...dataMe.user, isLoggedIn: true };
+      } else {
+        localStorage.removeItem('koafy_customer_jwt');
+        currentUser.value = { ...defaultUser };
+      }
+
+      const resOrders = await fetch('/api/transactions?mine=1', {
+        headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+      });
+      const dataOrders = await resOrders.json();
+      if (resOrders.ok && dataOrders.success && Array.isArray(dataOrders.transactions)) {
+        ordersCount.value = dataOrders.transactions.length;
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
 });
 
 onUnmounted(() => {
@@ -315,18 +362,11 @@ const activeDrawer = ref(null);
 const activeDiscountValue = ref(0);
 const claimedVouchersCount = ref(0);
 
-const wishlistItems = ref([
-  { id: 'w1', name: 'Koafy Velvet Lip & Brush Set', meta: 'Rosewood Matte • 4.5g', price: 175000 },
-  { id: 'w2', name: 'Koafy Soft-Square Multi Balm Trio', meta: '3 Shades Set', price: 210000 },
-]);
-
+// Dikosongkan untuk pengujian user (0 item wishlist & 0 item keranjang)
+const wishlistItems = ref([]);
 const wishlistIds = computed(() => wishlistItems.value.map((item) => item.id));
 
-const cartItems = ref([
-  { id: 'c1', name: 'Koafy Crystal Butterbalm Duo', meta: 'Rosewood & Mauve', price: 288600, qty: 1 },
-  { id: 'c2', name: 'HSK Secret Pink Radiance Cream', meta: '50 ml • Brightening', price: 185000, qty: 2 },
-]);
-
+const cartItems = ref([]);
 const cartTotalQty = computed(() =>
   cartItems.value.reduce((sum, item) => sum + item.qty, 0)
 );
@@ -450,22 +490,30 @@ function openUserProfile(tab = 'addresses') {
 
 function handleLogout() {
   localStorage.removeItem('koafy_customer_jwt');
+  localStorage.removeItem('koafy_customer_session');
+  localStorage.removeItem('koafy_orders');
   currentUser.value = { ...defaultUser };
+  ordersCount.value = 0;
+  wishlistItems.value = [];
+  cartItems.value = [];
   showToast('Anda telah keluar dari akun');
   backToHome();
 }
 
 function handleLoginSuccess(user) {
   currentUser.value = {
-    ...currentUser.value,
-    id: user.id || user.id_customer || currentUser.value.id,
-    id_customer: user.id_customer || user.id || currentUser.value.id_customer,
-    name: user.name || 'Siti Rahma',
-    email: user.email || 'siti.rahma@example.com',
-    phone: user.phone || user.no_telpon || currentUser.value.phone,
-    birthDate: user.birthDate || user.tanggal_lahir || currentUser.value.birthDate,
+    ...defaultUser,
+    id: user.id || user.id_customer || null,
+    id_customer: user.id_customer || user.id || null,
+    name: user.name || user.nama_lengkap || '',
+    email: user.email || '',
+    phone: user.phone || user.no_telpon || '',
+    birthDate: user.birthDate || user.tanggal_lahir || '',
+    tier: user.tier || 'MEMBER KOAFY',
+    avatar: user.avatar || '',
+    isLoggedIn: true,
   };
-  showToast(`Selamat datang, ${user.name || 'Member Koafy'}! Membuka halaman akun Anda...`);
+  showToast(`Selamat datang, ${user.name || 'Member Koafy'}! Silakan isi alamat pengiriman atau pilih produk.`);
   openUserProfile('addresses');
 }
 
@@ -608,10 +656,14 @@ function handleCheckout() {
 }
 
 function handleOrderCreated({ order, source, clearedItemIds }) {
+  ordersCount.value += 1;
   try {
     const existingOrders = JSON.parse(localStorage.getItem('koafy_orders') || '[]');
-    existingOrders.unshift(order);
-    localStorage.setItem('koafy_orders', JSON.stringify(existingOrders));
+    const exists = existingOrders.some((o) => o.id === order.id);
+    if (!exists) {
+      existingOrders.unshift(order);
+      localStorage.setItem('koafy_orders', JSON.stringify(existingOrders));
+    }
   } catch (e) {
     console.error('Error saving order', e);
   }

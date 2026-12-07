@@ -2455,66 +2455,9 @@ function toggleSlideStatus(slide) {
 }
 
 // =========================================================================
-// 2. DATA PESANAN & TRANSAKSI (TERSINKRONISASI DENGAN DATABASE TRANSAKSI)
+// 2. DATA PESANAN & TRANSAKSI (DIKOSONGKAN AWALNYA • DIAMBIL DARI DATABASE)
 // =========================================================================
-const recentOrders = ref([
-  {
-    db_id: 1,
-    id: 'INV/20261124/KFY/8492',
-    buyer: 'Siti Rahma',
-    email: 'siti.rahma@example.com',
-    phone: '81234567890',
-    waNumber: '6281234567890',
-    alamat: 'Jl. Senopati No. 45, RT 02 / RW 05, Kebayoran Baru, Jakarta Selatan',
-    kecamatan: 'Kebayoran Baru, Jakarta Selatan',
-    kode_pos: '12110',
-    items: 'Koafy Crystal Butterbalm Tint Duo (1x), HSK Secret Pink Radiance Cream (1x)',
-    items_summary: 'Koafy Crystal Butterbalm Tint Duo (1x), HSK Secret Pink Radiance Cream (1x)',
-    shade: '01 Rosewood Dew',
-    total_qty: 2,
-    ongkir: 15000,
-    diskon_voucer: 25000,
-    voucer: 'BEAUTY2027',
-    total: 463600,
-    metode_pembayaran: 'Transfer Bank BCA (No. Rekening)',
-    status: 'Menunggu Verifikasi Admin',
-    statusClass: 'pink',
-    courier: 'J&T Express - Regular',
-    trackingNo: 'BELUM DIINPUT',
-    status_pengiriman: 'Menunggu Konfirmasi Pembayaran',
-    nama_rekening_pengirim: 'Siti Rahma',
-    bank_pengirim: 'BCA',
-    bukti_transfer: '/images/product-butterbalm-duo.jpg',
-    is_notif_read: false,
-    date: '24 Nov 2026',
-  },
-  {
-    db_id: 2,
-    id: 'INV/20261124/KFY/8491',
-    buyer: 'Kayla Anindita',
-    email: 'kayla.anindita@gmail.com',
-    phone: '81294827100',
-    waNumber: '6281294827100',
-    alamat: 'Jl. Kemang Raya No. 18B, Bangka, Jakarta Selatan',
-    kecamatan: 'Mampang Prapatan, Jakarta Selatan',
-    kode_pos: '12730',
-    items: 'Koafy Crystal Butterbalm Tint Duo (2x)',
-    items_summary: 'Koafy Crystal Butterbalm Tint Duo (2x)',
-    shade: '02 Mauve Petal',
-    total_qty: 2,
-    ongkir: 25000,
-    diskon_voucer: 0,
-    total: 338020,
-    metode_pembayaran: 'BCA Virtual Account',
-    status: 'Pembayaran Berhasil',
-    statusClass: 'green',
-    courier: 'SiCepat BEST (Next Day)',
-    trackingNo: 'BELUM DIINPUT',
-    status_pengiriman: 'Sedang Dikemas / Siap Kirim',
-    is_notif_read: false,
-    date: '24 Nov 2026',
-  },
-]);
+const recentOrders = ref([]);
 
 const filteredOrders = computed(() => {
   let list = recentOrders.value;
@@ -3236,20 +3179,8 @@ const vouchersList = ref([
   { code: 'NEWBIE', amount: 'Gratis Ongkir', minSpend: 'Rp 100.000', claimed: 210, quota: 500 },
 ]);
 
-// 6. Data Pelanggan
-const customersList = ref([
-  {
-    id: 'CUST-001',
-    name: 'Kayla Anindita',
-    email: 'kayla.anindita@example.com',
-    phone: '812-4567-8910',
-    waNumber: '6281245678910',
-    tier: 'Rose VIP Member',
-    totalSpent: 1240000,
-    orderCount: 4,
-    joinDate: '12 Nov 2026',
-  },
-]);
+// 6. Data Pelanggan (Dikosongkan awalnya • diisi saat user registrasi)
+const customersList = ref([]);
 
 onMounted(async () => {
   const token = localStorage.getItem('koafy_admin_jwt') || '';
@@ -3262,7 +3193,7 @@ onMounted(async () => {
   try {
     const resTrans = await fetch('/api/transactions', { headers });
     const dataTrans = await resTrans.json();
-    if (resTrans.ok && dataTrans.success && Array.isArray(dataTrans.transactions) && dataTrans.transactions.length > 0) {
+    if (resTrans.ok && dataTrans.success && Array.isArray(dataTrans.transactions)) {
       recentOrders.value = dataTrans.transactions;
     }
   } catch (e) {
@@ -3291,7 +3222,7 @@ onMounted(async () => {
   try {
     const resCust = await fetch('/api/admin/customers', { headers });
     const dataCust = await resCust.json();
-    if (resCust.ok && dataCust.success && Array.isArray(dataCust.customers) && dataCust.customers.length > 0) {
+    if (resCust.ok && dataCust.success && Array.isArray(dataCust.customers)) {
       customersList.value = dataCust.customers;
     }
   } catch (e) {

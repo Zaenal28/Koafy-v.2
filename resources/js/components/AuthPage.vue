@@ -361,8 +361,8 @@ function toggleAuthMode(toRegister) {
 }
 
 const loginForm = ref({
-  email: 'siti.rahma@example.com',
-  password: 'password123',
+  email: '',
+  password: '',
   agreed: true,
 });
 

@@ -473,14 +473,17 @@ button {
 
 .profile-popover {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   right: 0;
-  width: 265px;
-  background: var(--white);
-  border: 1px solid var(--border-light);
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(45, 18, 30, 0.12);
-  padding: 14px;
+  width: 195px;
+  background: #FFFFFF;
+  border: 1px solid #F1E4EA;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(45, 18, 30, 0.11);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
@@ -494,59 +497,36 @@ button {
   transform: translateY(0);
 }
 
-.profile-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-light);
-  margin-bottom: 8px;
-}
-
-.profile-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #F51487, #FF7EB6);
-  color: var(--white);
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.profile-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.profile-tier {
-  font-size: 11px;
-  color: var(--koafy-pink);
-  font-weight: 600;
-  margin-top: 2px;
-}
-
 .profile-menu-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 100%;
-  padding: 9px 10px;
-  font-size: 13.5px;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 500;
   color: #374151;
-  border-radius: 9px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
   text-align: left;
-  transition: background-color 0.18s, color 0.18s;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .profile-menu-link:hover {
-  background-color: var(--koafy-pink-soft);
+  background-color: #FFF5F9;
   color: var(--koafy-pink);
+}
+
+.profile-menu-link.logout-link {
+  color: #D9534F;
+  font-weight: 600;
+}
+
+.profile-menu-link.logout-link:hover {
+  background-color: #FEF2F2;
+  color: #DC2626;
 }
 
 /* Expandable Search Panel */

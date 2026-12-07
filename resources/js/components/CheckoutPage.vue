@@ -119,32 +119,47 @@
             <div v-if="deliveryType === 'shipping'" class="shipping-section-wrap">
 
               <!-- Selected Address Display -->
-              <div class="selected-address-box">
+              <div v-if="selectedAddress && selectedAddress.fullAddress" class="selected-address-box">
                 <div class="selected-address-header">
                   <div class="address-title-group">
                     <span class="address-badge-type">{{ selectedAddress.label || 'Alamat Utama' }}</span>
                     <span v-if="selectedAddress.isPrimary" class="address-badge-primary">Utama</span>
                   </div>
-                  <button type="button" class="btn-change-address" @click="showAddressModal = true">
-                    Ganti Alamat
+                  <button type="button" class="btn-change-address" @click="isAddingNewAddress = false; showAddressModal = true">
+                    Ganti / Tambah Alamat
                   </button>
                 </div>
 
                 <div class="address-recipient-info">
-                  <strong>{{ selectedAddress.recipientName || user.name || 'Siti Rahma' }}</strong>
+                  <strong>{{ selectedAddress.recipientName || user.name }}</strong>
                   <span class="address-phone-dot">•</span>
-                  <span>{{ selectedAddress.phone || user.phone || '081234567890' }}</span>
+                  <span>{{ selectedAddress.phone || user.phone }}</span>
                 </div>
 
                 <p class="address-full-text">
-                  {{ selectedAddress.fullAddress || 'Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan' }}
+                  {{ selectedAddress.fullAddress }}
                 </p>
 
                 <div class="address-area-meta">
-                  <span>{{ selectedAddress.area || 'DKI Jakarta' }}</span>
+                  <span>{{ selectedAddress.area }}</span>
                   <span v-if="selectedAddress.postalCode">Kode Pos: {{ selectedAddress.postalCode }}</span>
                   <span v-if="selectedAddress.notes" class="address-notes-pill">Catatan: {{ selectedAddress.notes }}</span>
                 </div>
+              </div>
+
+              <!-- Empty Address Prompt (Untuk Pengujian User Mengisi Alamat) -->
+              <div v-else class="selected-address-box" style="text-align: center; padding: 24px 18px; border: 2px dashed #F48EC1;">
+                <p style="margin: 0 0 12px; font-size: 13.5px; color: #7A5B69; font-weight: 600;">
+                  📍 Belum ada data alamat pengiriman. Silakan isi alamat pengiriman Anda terlebih dahulu.
+                </p>
+                <button
+                  type="button"
+                  class="btn-save-modal"
+                  style="padding: 10px 20px; font-size: 13px;"
+                  @click="isAddingNewAddress = true; showAddressModal = true;"
+                >
+                  + Isi Alamat Pengiriman Baru
+                </button>
               </div>
 
               <!-- Courier / Shipping Service Options -->
@@ -1021,7 +1036,7 @@ import { ref, computed, onMounted } from 'vue';
 const props = defineProps({
   user: {
     type: Object,
-    default: () => ({ name: 'Siti Rahma', phone: '081234567890' }),
+    default: () => ({ name: '', phone: '' }),
   },
   cartItems: {
     type: Array,
@@ -1082,39 +1097,15 @@ function adjustItemQty(item, delta) {
 // -----------------------------------------------------------------------------
 const deliveryType = ref('shipping');
 
-// Saved Addresses (synced with user's addresses or defaults)
-const savedAddresses = ref([
-  {
-    id: 'addr-1',
-    label: 'Rumah Utama',
-    recipientName: props.user?.name || 'Siti Rahma',
-    phone: props.user?.phone || '081234567890',
-    fullAddress: 'Jl. Senopati No. 45, RT 02 / RW 05, Kebayoran Baru, Jakarta Selatan',
-    area: 'DKI Jakarta',
-    postalCode: '12110',
-    notes: 'Pagar warna putih, titip ke satpam jika kosong',
-    isPrimary: true,
-  },
-  {
-    id: 'addr-2',
-    label: 'Office (Kantor)',
-    recipientName: props.user?.name || 'Siti Rahma',
-    phone: '081987654321',
-    fullAddress: 'Gedung SCBD Tower B Lt. 12, Tanah Abang, Jakarta Pusat',
-    area: 'DKI Jakarta',
-    postalCode: '10220',
-    notes: 'Kirim saat jam kerja 09.00 - 17.00 WIB',
-    isPrimary: false,
-  },
-]);
-
-const selectedAddress = ref(savedAddresses.value[0]);
+// Saved Addresses (Dikosongkan awalnya untuk pengujian user mengisi alamat)
+const savedAddresses = ref([]);
+const selectedAddress = ref(null);
 const showAddressModal = ref(false);
 const isAddingNewAddress = ref(false);
 const newAddressForm = ref({
   label_alamat: 'Rumah Utama',
-  nama_penerima: props.user?.name || 'Siti Rahma',
-  no_telpon: props.user?.phone || '081234567890',
+  nama_penerima: props.user?.name || '',
+  no_telpon: props.user?.phone || '',
   alamat_penerima: '',
   kecamatan: '',
   kode_pos: '',
@@ -1274,7 +1265,7 @@ const selectedPayment = ref(manualBankMethods[0]);
 
 // State for BCA Transfer Confirmation & Upload
 const transferForm = ref({
-  senderName: props.user?.name || 'Siti Rahma',
+  senderName: props.user?.name || '',
   senderBank: 'BCA',
   notes: '',
 });
@@ -1465,9 +1456,17 @@ async function submitOrder() {
     return;
   }
 
+  if (deliveryType.value === 'shipping' && (!selectedAddress.value || !selectedAddress.value.fullAddress)) {
+    emit('toast', 'Silakan isi data alamat pengiriman terlebih dahulu.');
+    isAddingNewAddress.value = true;
+    showAddressModal.value = true;
+    return;
+  }
+
   isSubmitting.value = true;
   transferProofSubmitted.value = false;
   transferProofPreview.value = '';
+  transferForm.value.senderName = selectedAddress.value?.recipientName || props.user?.name || '';
 
   const randomDigits = Math.floor(1000 + Math.random() * 9000);
   const invoiceId = `INV/20261124/KFY/${randomDigits}`;
@@ -1512,13 +1511,13 @@ async function submitOrder() {
         kode_invoice: invoiceId,
         tanggal: todayStr,
         id_customer: props.user?.id_customer || props.user?.id || null,
-        nama_customer: selectedAddress.value?.recipientName || props.user?.name || 'Siti Rahma',
-        telpon: selectedAddress.value?.phone || props.user?.phone || '081234567890',
+        nama_customer: selectedAddress.value?.recipientName || props.user?.name || 'Customer Koafy',
+        telpon: selectedAddress.value?.phone || props.user?.phone || '-',
         alamat: deliveryType.value === 'clinic_pickup'
           ? selectedClinic.value.address
-          : (selectedAddress.value?.fullAddress || 'Jl. Senopati No. 45, Jakarta Selatan'),
-        kecamatan: selectedAddress.value?.area || 'Kebayoran Baru, Jakarta Selatan',
-        kode_pos: selectedAddress.value?.postalCode || '12110',
+          : (selectedAddress.value?.fullAddress || '-'),
+        kecamatan: selectedAddress.value?.area || '',
+        kode_pos: selectedAddress.value?.postalCode || '',
         voucer: appliedVoucher.value ? appliedVoucher.value.code : null,
         diskon_voucer: discountAmount.value,
         ongkir: shippingFee.value,
