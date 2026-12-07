@@ -648,8 +648,13 @@
             </div>
           </div>
 
+          <!-- Loading State -->
+          <div v-if="isLoadingProducts" class="catalog-empty-state">
+            <h3 class="empty-state-title">Memuat katalog produk...</h3>
+          </div>
+
           <!-- Product Grid -->
-          <div v-if="filteredProducts.length > 0" class="catalog-products-grid">
+          <div v-else-if="filteredProducts.length > 0" class="catalog-products-grid">
             <article
               v-for="product in filteredProducts"
               :key="product.id"
@@ -657,7 +662,7 @@
             >
               <!-- Media Box: Image + Discount Badge + Love/Favorite Heart -->
               <div class="card-media-box" @click="$emit('view-detail', product)">
-                <span class="card-badge-discount">{{ product.badge }}</span>
+                <span v-if="product.badge" class="card-badge-discount">{{ product.badge }}</span>
 
                 <button
                   type="button"
@@ -683,6 +688,7 @@
                   :alt="product.name"
                   class="card-img"
                   loading="lazy"
+                  @error="onImgError"
                 />
 
                 <span v-if="product.tagSub" class="card-category-subtag">
@@ -692,11 +698,6 @@
 
               <!-- Product Info Body -->
               <div class="card-info-box">
-                <div class="card-brand-row">
-                  <span class="card-brand-name">{{ product.brand }}</span>
-                  <span v-if="product.volume" class="card-volume-text">&bull; {{ product.volume }}</span>
-                </div>
-
                 <h3 class="card-product-title" @click="$emit('view-detail', product)">
                   {{ product.name }}
                 </h3>
@@ -812,649 +813,123 @@ const skinTypesList = [
   'Kombinasi',
 ];
 
-// Master Products List
-const allProducts = ref([
-  // --- MAKEUP: LIP ---
-  {
-    id: 'na-1',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lip Balm',
-    tagSub: 'Lip Balm',
-    brand: 'KOAFY PARIS',
-    volume: '4.5 G',
-    name: 'Koafy Crystal Butterbalm Tint — Rosewood Glow',
-    rating: '4.9',
-    reviews: 128,
-    badge: '-22%',
-    price: 38,
-    priceFormatted: 'Rp 156.510',
-    oldPriceFormatted: 'Rp 200.000',
-    image: '/images/product-butterbalm-1.jpg',
-    skinTypes: ['Sensitif', 'Kering', 'Normal'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'na-2',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lip Balm',
-    tagSub: 'Lip Balm',
-    brand: 'KOAFY PARIS',
-    volume: '4.5 G',
-    name: 'Koafy Crystal Butterbalm Tint — Berry Mauve',
-    rating: '4.8',
-    reviews: 340,
-    badge: '-22%',
-    price: 38,
-    priceFormatted: 'Rp 156.510',
-    oldPriceFormatted: 'Rp 200.000',
-    image: '/images/product-butterbalm-2.jpg',
-    skinTypes: ['Sensitif', 'Kering', 'Kombinasi'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'na-3',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lip Cream',
-    tagSub: 'Lip Cream',
-    brand: 'HSK SECRET',
-    volume: 'SET DUO',
-    name: 'Koafy Velvet Lip & Precision Brush Set',
-    rating: '5.0',
-    reviews: 95,
-    badge: '-22%',
-    price: 45,
-    priceFormatted: 'Rp 175.000',
-    oldPriceFormatted: 'Rp 225.000',
-    image: '/images/product-lip-velvet.jpg',
-    skinTypes: ['Sensitif', 'Kering', 'Normal', 'Berminyak', 'Kombinasi', 'Acne-Prone'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'na-4',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lip Balm',
-    tagSub: 'Lip Balm Duo',
-    brand: 'KOAFY PARIS',
-    volume: '2 X 4.5 G',
-    name: 'Koafy Crystal Butterbalm Duo Bundle',
-    rating: '4.9',
-    reviews: 214,
-    badge: '-22%',
-    price: 68,
-    priceFormatted: 'Rp 288.600',
-    oldPriceFormatted: 'Rp 370.000',
-    image: '/images/product-butterbalm-duo.jpg',
-    skinTypes: ['Kering', 'Sensitif', 'Normal'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-lip-1',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lipstick',
-    tagSub: 'Lipstick',
-    brand: 'KOAFY PARIS',
-    volume: '3.8 G',
-    name: 'Koafy Satin Silk Moisture Lipstick',
-    rating: '4.8',
-    reviews: 86,
-    badge: '-15%',
-    price: 32,
-    priceFormatted: 'Rp 135.000',
-    oldPriceFormatted: 'Rp 160.000',
-    image: '/images/categories/lipbam.png',
-    skinTypes: ['Kering', 'Normal'],
-    isPopular: false,
-    isNew: true,
-  },
-  {
-    id: 'm-lip-2',
-    category: 'makeup',
-    group: 'LIP',
-    subcategory: 'Lip Tint',
-    tagSub: 'Lip Tint',
-    brand: 'KOAFY PARIS',
-    volume: '4.2 G',
-    name: 'Koafy Juicy Glassy Glow Lip Tint',
-    rating: '4.9',
-    reviews: 172,
-    badge: '-18%',
-    price: 29,
-    priceFormatted: 'Rp 120.000',
-    oldPriceFormatted: 'Rp 145.000',
-    image: '/images/product-butterbalm-2.jpg',
-    skinTypes: ['Normal', 'Berminyak', 'Kombinasi'],
-    isPopular: true,
-    isNew: false,
-  },
+// Master Products List — Sinkron langsung dengan Database Admin (Produk & Katalog)
+const allProducts = ref([]);
+const isLoadingProducts = ref(true);
 
-  // --- MAKEUP: FACE ---
-  {
-    id: 'na-5',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Face Palette',
-    tagSub: 'Face Palette',
-    brand: 'KOAFY PARIS',
-    volume: '3 SHADES',
-    name: 'Koafy Soft-Square Multi Balm Trio Compact',
-    rating: '4.9',
-    reviews: 180,
-    badge: '-20%',
-    price: 54,
-    priceFormatted: 'Rp 210.000',
-    oldPriceFormatted: 'Rp 265.000',
-    image: '/images/banner-koafy-trio.jpg',
-    skinTypes: ['Normal', 'Kombinasi', 'Kering'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'm-face-cushion',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Cushion',
-    tagSub: 'Cushion SPF 35',
-    brand: 'KOAFY PARIS',
-    volume: '15 G',
-    name: 'Koafy Flawless Glow Hydrating Cushion SPF 35',
-    rating: '4.9',
-    reviews: 412,
-    badge: '-25%',
-    price: 49,
-    priceFormatted: 'Rp 189.000',
-    oldPriceFormatted: 'Rp 252.000',
-    image: '/images/categories/cushion.png',
-    skinTypes: ['Normal', 'Kering', 'Sensitif', 'Kombinasi'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'm-face-fnd',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Foundation',
-    tagSub: 'Foundation',
-    brand: 'HSK SECRET',
-    volume: '30 ML',
-    name: 'Koafy Liquid Luminous Serum Foundation',
-    rating: '4.8',
-    reviews: 230,
-    badge: '-20%',
-    price: 46,
-    priceFormatted: 'Rp 178.000',
-    oldPriceFormatted: 'Rp 222.500',
-    image: '/images/categories/liquid-pondation.png',
-    skinTypes: ['Normal', 'Kombinasi', 'Berminyak'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-face-cnc',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Concealer',
-    tagSub: 'Concealer',
-    brand: 'KOAFY PARIS',
-    volume: '6 ML',
-    name: 'Koafy High-Coverage Serum Concealer',
-    rating: '4.9',
-    reviews: 156,
-    badge: '-15%',
-    price: 28,
-    priceFormatted: 'Rp 115.000',
-    oldPriceFormatted: 'Rp 135.000',
-    image: '/images/categories/serum-conseler.png',
-    skinTypes: ['Sensitif', 'Acne-Prone', 'Normal', 'Berminyak'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-face-tint',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Skin Tint',
-    tagSub: 'Skin Tint',
-    brand: 'KOAFY PARIS',
-    volume: '25 ML',
-    name: 'Koafy Featherlight Bare Skin Tint SPF 25',
-    rating: '4.7',
-    reviews: 98,
-    badge: '-18%',
-    price: 36,
-    priceFormatted: 'Rp 145.000',
-    oldPriceFormatted: 'Rp 175.000',
-    image: '/images/categories/liquid-pondation.png',
-    skinTypes: ['Sensitif', 'Normal', 'Kering'],
-    isPopular: false,
-    isNew: true,
-  },
-  {
-    id: 'm-face-powder',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Loose Powder',
-    tagSub: 'Loose Powder',
-    brand: 'KOAFY PARIS',
-    volume: '12 G',
-    name: 'Koafy Micro-Fine Translucent Blur Loose Powder',
-    rating: '4.9',
-    reviews: 310,
-    badge: '-20%',
-    price: 31,
-    priceFormatted: 'Rp 125.000',
-    oldPriceFormatted: 'Rp 155.000',
-    image: '/images/categories/cushion.png',
-    skinTypes: ['Berminyak', 'Kombinasi', 'Acne-Prone'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-face-twc',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Two Way Cake',
-    tagSub: 'Two Way Cake',
-    brand: 'KOAFY PARIS',
-    volume: '11 G',
-    name: 'Koafy Velveteen Matte Two Way Cake',
-    rating: '4.8',
-    reviews: 145,
-    badge: '-15%',
-    price: 34,
-    priceFormatted: 'Rp 138.000',
-    oldPriceFormatted: 'Rp 162.000',
-    image: '/images/categories/cushion.png',
-    skinTypes: ['Berminyak', 'Normal', 'Kombinasi'],
-    isPopular: false,
-    isNew: false,
-  },
-  {
-    id: 'm-face-blush',
-    category: 'makeup',
-    group: 'FACE',
-    subcategory: 'Blush On',
-    tagSub: 'Blush On',
-    brand: 'KOAFY PARIS',
-    volume: '5 G',
-    name: 'Koafy Silk Petal Velvet Blush On — Soft Rose',
-    rating: '4.9',
-    reviews: 260,
-    badge: '-20%',
-    price: 29,
-    priceFormatted: 'Rp 118.000',
-    oldPriceFormatted: 'Rp 148.000',
-    image: '/images/banner-koafy-trio.jpg',
-    skinTypes: ['Normal', 'Sensitif', 'Kering', 'Kombinasi'],
-    isPopular: true,
-    isNew: false,
-  },
+function normalizeCategorySlug(rawCat) {
+  const c = (rawCat || '').toLowerCase().trim();
+  if (c.includes('skin')) return 'skincare';
+  if (c.includes('body')) return 'body-care';
+  if (c.includes('hair')) return 'hair-care';
+  return 'makeup';
+}
 
-  // --- MAKEUP: EYE ---
-  {
-    id: 'm-eye-brow',
-    category: 'makeup',
-    group: 'EYE',
-    subcategory: 'Eyebrow',
-    tagSub: 'Eyebrow',
-    brand: 'KOAFY PARIS',
-    volume: '0.1 G',
-    name: 'Koafy Precision Micro Brow Pencil & Spoolie',
-    rating: '4.8',
-    reviews: 185,
-    badge: '-15%',
-    price: 24,
-    priceFormatted: 'Rp 95.000',
-    oldPriceFormatted: 'Rp 112.000',
-    image: '/images/product-lip-velvet.jpg',
-    skinTypes: ['Normal', 'Berminyak', 'Kering', 'Sensitif', 'Acne-Prone', 'Kombinasi'],
-    isPopular: false,
-    isNew: true,
-  },
-  {
-    id: 'm-eye-liner',
-    category: 'makeup',
-    group: 'EYE',
-    subcategory: 'Eyeliner',
-    tagSub: 'Eyeliner',
-    brand: 'KOAFY PARIS',
-    volume: '0.5 ML',
-    name: 'Koafy Hyper-Stay 24H Waterproof Liquid Eyeliner',
-    rating: '4.9',
-    reviews: 290,
-    badge: '-20%',
-    price: 26,
-    priceFormatted: 'Rp 105.000',
-    oldPriceFormatted: 'Rp 130.000',
-    image: '/images/product-lip-velvet.jpg',
-    skinTypes: ['Normal', 'Berminyak', 'Sensitif', 'Kombinasi'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-eye-mascara',
-    category: 'makeup',
-    group: 'EYE',
-    subcategory: 'Mascara',
-    tagSub: 'Mascara',
-    brand: 'KOAFY PARIS',
-    volume: '8 ML',
-    name: 'Koafy Dramatic Lash Lift & Curl Mascara',
-    rating: '4.9',
-    reviews: 320,
-    badge: '-22%',
-    price: 33,
-    priceFormatted: 'Rp 132.000',
-    oldPriceFormatted: 'Rp 169.000',
-    image: '/images/product-butterbalm-1.jpg',
-    skinTypes: ['Sensitif', 'Normal', 'Berminyak'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 'm-eye-shadow',
-    category: 'makeup',
-    group: 'EYE',
-    subcategory: 'Eyeshadow',
-    tagSub: 'Eyeshadow',
-    brand: 'KOAFY PARIS',
-    volume: '9 SHADES',
-    name: 'Koafy Sunset Romance 9-Color Eyeshadow Palette',
-    rating: '4.9',
-    reviews: 215,
-    badge: '-25%',
-    price: 52,
-    priceFormatted: 'Rp 205.000',
-    oldPriceFormatted: 'Rp 275.000',
-    image: '/images/banner-koafy-trio.jpg',
-    skinTypes: ['Sensitif', 'Normal', 'Kering', 'Kombinasi'],
-    isPopular: true,
-    isNew: true,
-  },
-
-  // --- SKINCARE ---
-  {
-    id: 's-cleanser-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Cleanser',
-    tagSub: 'Cleanser',
-    brand: 'KOAFY PARIS',
-    volume: '100 ML',
-    name: 'Koafy Gentle Cloud Hydrating Gel Cleanser',
-    rating: '4.9',
-    reviews: 450,
-    badge: '-20%',
-    price: 28,
-    priceFormatted: 'Rp 112.000',
-    oldPriceFormatted: 'Rp 140.000',
-    image: '/images/categories/cleanser.png',
-    skinTypes: ['Sensitif', 'Acne-Prone', 'Kering', 'Normal'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 's-moist-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Moisturizer',
-    tagSub: 'Moisturizer',
-    brand: 'HSK SECRET',
-    volume: '50 G',
-    name: 'Koafy 5X Ceramide Barrier Moisture Gel',
-    rating: '5.0',
-    reviews: 580,
-    badge: '-22%',
-    price: 42,
-    priceFormatted: 'Rp 165.000',
-    oldPriceFormatted: 'Rp 210.000',
-    image: '/images/banner-healthy-barrier.jpg',
-    skinTypes: ['Sensitif', 'Kering', 'Acne-Prone', 'Kombinasi'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 's-mask-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Face Mask',
-    tagSub: 'Face Mask',
-    brand: 'KOAFY PARIS',
-    volume: '80 ML',
-    name: 'Koafy Rose Hydrating Glow Sleeping Mask',
-    rating: '4.8',
-    reviews: 195,
-    badge: '-18%',
-    price: 33,
-    priceFormatted: 'Rp 129.000',
-    oldPriceFormatted: 'Rp 158.000',
-    image: '/images/categories/masker.png',
-    skinTypes: ['Sensitif', 'Kering', 'Normal'],
-    isPopular: false,
-    isNew: false,
-  },
-  {
-    id: 's-serum-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Serum & Ampoule',
-    tagSub: 'Serum',
-    brand: 'HSK SECRET',
-    volume: '30 ML',
-    name: 'Koafy Hyaluronic B5 Intensive Hydra Serum',
-    rating: '4.9',
-    reviews: 320,
-    badge: '-24%',
-    price: 40,
-    priceFormatted: 'Rp 155.000',
-    oldPriceFormatted: 'Rp 205.000',
-    image: '/images/categories/serum-conseler.png',
-    skinTypes: ['Kering', 'Sensitif', 'Kombinasi', 'Normal'],
-    isPopular: true,
-    isNew: false,
-  },
-  {
-    id: 's-sunscreen-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Sunscreen',
-    tagSub: 'Sunscreen',
-    brand: 'KOAFY PARIS',
-    volume: '50 ML',
-    name: 'Koafy Cica Airy Sunscreen Serum SPF 50+ PA++++',
-    rating: '4.9',
-    reviews: 620,
-    badge: '-20%',
-    price: 35,
-    priceFormatted: 'Rp 139.000',
-    oldPriceFormatted: 'Rp 175.000',
-    image: '/images/categories/cleanser.png',
-    skinTypes: ['Sensitif', 'Acne-Prone', 'Berminyak', 'Kombinasi'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 's-toner-1',
-    category: 'skincare',
-    group: 'DAILY CARE',
-    subcategory: 'Toner & Essence',
-    tagSub: 'Toner',
-    brand: 'KOAFY PARIS',
-    volume: '150 ML',
-    name: 'Koafy AHA BHA Mild Clarifying Exfoliating Toner',
-    rating: '4.8',
-    reviews: 210,
-    badge: '-15%',
-    price: 31,
-    priceFormatted: 'Rp 124.000',
-    oldPriceFormatted: 'Rp 146.000',
-    image: '/images/categories/cleanser.png',
-    skinTypes: ['Berminyak', 'Acne-Prone', 'Kombinasi'],
-    isPopular: false,
-    isNew: false,
-  },
-
-  // --- PERAWATAN TUBUH ---
-  {
-    id: 'b-wash-1',
-    category: 'body-care',
-    group: 'BODY ESSENTIALS',
-    subcategory: 'Body Wash',
-    tagSub: 'Body Wash',
-    brand: 'KOAFY PARIS',
-    volume: '300 ML',
-    name: 'Koafy Brightening Niacinamide Petal Body Wash',
-    rating: '4.8',
-    reviews: 140,
-    badge: '-18%',
-    price: 27,
-    priceFormatted: 'Rp 108.000',
-    oldPriceFormatted: 'Rp 132.000',
-    image: '/images/categories/cleanser.png',
-    skinTypes: ['Normal', 'Kering', 'Sensitif'],
-    isPopular: false,
-    isNew: false,
-  },
-  {
-    id: 'b-lotion-1',
-    category: 'body-care',
-    group: 'BODY ESSENTIALS',
-    subcategory: 'Body Lotion',
-    tagSub: 'Body Lotion',
-    brand: 'KOAFY PARIS',
-    volume: '250 ML',
-    name: 'Koafy Cherry Blossom Silky Body Lotion',
-    rating: '4.9',
-    reviews: 260,
-    badge: '-20%',
-    price: 32,
-    priceFormatted: 'Rp 128.000',
-    oldPriceFormatted: 'Rp 160.000',
-    image: '/images/product-butterbalm-1.jpg',
-    skinTypes: ['Kering', 'Normal', 'Sensitif'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'b-scrub-1',
-    category: 'body-care',
-    group: 'BODY ESSENTIALS',
-    subcategory: 'Body Scrub',
-    tagSub: 'Body Scrub',
-    brand: 'KOAFY PARIS',
-    volume: '200 G',
-    name: 'Koafy Gentle Sugar & Almond Exfoliating Scrub',
-    rating: '4.8',
-    reviews: 110,
-    badge: '-15%',
-    price: 29,
-    priceFormatted: 'Rp 115.000',
-    oldPriceFormatted: 'Rp 136.000',
-    image: '/images/categories/masker.png',
-    skinTypes: ['Normal', 'Kering', 'Kombinasi'],
-    isPopular: false,
-    isNew: false,
-  },
-  {
-    id: 'b-deo-1',
-    category: 'body-care',
-    group: 'BODY ESSENTIALS',
-    subcategory: 'Deodorant',
-    tagSub: 'Deodorant',
-    brand: 'KOAFY PARIS',
-    volume: '50 ML',
-    name: 'Koafy Invisible Fresh Bright Serum Deodorant',
-    rating: '4.7',
-    reviews: 95,
-    badge: '-10%',
-    price: 22,
-    priceFormatted: 'Rp 88.000',
-    oldPriceFormatted: 'Rp 98.000',
-    image: '/images/categories/serum-conseler.png',
-    skinTypes: ['Sensitif', 'Normal'],
-    isPopular: false,
-    isNew: false,
-  },
-
-  // --- PERAWATAN RAMBUT ---
-  {
-    id: 'h-shampoo-1',
-    category: 'hair-care',
-    group: 'HAIR ESSENTIALS',
-    subcategory: 'Shampoo',
-    tagSub: 'Shampoo',
-    brand: 'KOAFY PARIS',
-    volume: '280 ML',
-    name: 'Koafy Botanical Keratin Repair Nourish Shampoo',
-    rating: '4.8',
-    reviews: 175,
-    badge: '-18%',
-    price: 30,
-    priceFormatted: 'Rp 120.000',
-    oldPriceFormatted: 'Rp 148.000',
-    image: '/images/categories/cleanser.png',
-    skinTypes: ['Normal', 'Berminyak', 'Sensitif'],
-    isPopular: false,
-    isNew: false,
-  },
-  {
-    id: 'h-mask-1',
-    category: 'hair-care',
-    group: 'HAIR ESSENTIALS',
-    subcategory: 'Hair Mask',
-    tagSub: 'Hair Mask',
-    brand: 'KOAFY PARIS',
-    volume: '200 ML',
-    name: 'Koafy Argan & Peptide Deep Treatment Hair Mask',
-    rating: '4.9',
-    reviews: 210,
-    badge: '-22%',
-    price: 36,
-    priceFormatted: 'Rp 145.000',
-    oldPriceFormatted: 'Rp 185.000',
-    image: '/images/categories/masker.png',
-    skinTypes: ['Kering', 'Normal'],
-    isPopular: true,
-    isNew: true,
-  },
-  {
-    id: 'h-serum-1',
-    category: 'hair-care',
-    group: 'HAIR ESSENTIALS',
-    subcategory: 'Hair Serum',
-    tagSub: 'Hair Oil',
-    brand: 'KOAFY PARIS',
-    volume: '60 ML',
-    name: 'Koafy Miracle Gloss Lightweight Hair Serum Oil',
-    rating: '4.9',
-    reviews: 310,
-    badge: '-20%',
-    price: 34,
-    priceFormatted: 'Rp 135.000',
-    oldPriceFormatted: 'Rp 169.000',
-    image: '/images/categories/serum-conseler.png',
-    skinTypes: ['Normal', 'Kering', 'Kombinasi'],
-    isPopular: true,
-    isNew: false,
-  },
-]);
-
-// Normalisasi harga numerik ke Rupiah agar filter harga & penambahan ke keranjang konsisten
-allProducts.value.forEach((p) => {
-  if (p.priceFormatted) {
-    const parsed = parseInt(p.priceFormatted.replace(/\D/g, ''), 10);
-    if (!isNaN(parsed) && parsed > 0) {
-      p.price = parsed;
-    }
+function inferSubcategoryAndGroup(name, categorySlug, rawCat) {
+  const n = (name || '').toLowerCase();
+  if (n.includes('butterbalm') || n.includes('lip balm') || n.includes('multi balm') || n.includes('balm')) {
+    return { subcategory: 'Lip Balm', group: 'LIP', tagSub: 'Lip Balm' };
   }
+  if (n.includes('lip tint')) return { subcategory: 'Lip Tint', group: 'LIP', tagSub: 'Lip Tint' };
+  if (n.includes('lip') || n.includes('velvet')) return { subcategory: 'Lip Cream', group: 'LIP', tagSub: 'Lip Cream' };
+  if (n.includes('cushion')) return { subcategory: 'Cushion', group: 'FACE', tagSub: 'Cushion' };
+  if (n.includes('foundation')) return { subcategory: 'Foundation', group: 'FACE', tagSub: 'Foundation' };
+  if (n.includes('concealer')) return { subcategory: 'Concealer', group: 'FACE', tagSub: 'Concealer' };
+  if (n.includes('blush')) return { subcategory: 'Blush On', group: 'FACE', tagSub: 'Blush On' };
+  if (n.includes('powder')) return { subcategory: 'Loose Powder', group: 'FACE', tagSub: 'Loose Powder' };
+  if (n.includes('cleanser') || n.includes('wash')) return { subcategory: 'Cleanser', group: 'DAILY CARE', tagSub: 'Cleanser' };
+  if (n.includes('toner')) return { subcategory: 'Toner & Essence', group: 'DAILY CARE', tagSub: 'Toner' };
+  if (n.includes('serum')) return { subcategory: 'Serum & Ampoule', group: 'DAILY CARE', tagSub: 'Serum' };
+  if (n.includes('sunscreen') || n.includes('spf')) return { subcategory: 'Sunscreen', group: 'DAILY CARE', tagSub: 'Sunscreen' };
+  if (n.includes('mask')) return { subcategory: 'Face Mask', group: 'DAILY CARE', tagSub: 'Face Mask' };
+  if (n.includes('cream') || n.includes('barrier') || n.includes('moisturizer') || n.includes('gel')) {
+    return { subcategory: 'Moisturizer', group: 'DAILY CARE', tagSub: 'Moisturizer' };
+  }
+  const fallbackLabel = rawCat || (categorySlug === 'skincare' ? 'Skincare' : 'Makeup');
+  return { subcategory: fallbackLabel, group: categorySlug.toUpperCase(), tagSub: fallbackLabel };
+}
+
+function parseSkinTypes(rawSkinType) {
+  const s = (rawSkinType || '').toLowerCase();
+  if (!s || s.includes('semua') || s.includes('all')) {
+    return [...skinTypesList];
+  }
+  const matched = skinTypesList.filter((st) => s.includes(st.toLowerCase()));
+  return matched.length > 0 ? matched : [...skinTypesList];
+}
+
+function mapDbProduct(p) {
+  const categorySlug = normalizeCategorySlug(p.category || p.kategori_produk);
+  const { subcategory, group, tagSub } = inferSubcategoryAndGroup(
+    p.name || p.nama_barang,
+    categorySlug,
+    p.category || p.kategori_produk
+  );
+  const normalPrice = Number(p.normalPrice || p.harga_normal || 0);
+  const discountPrice = Number(p.discountPrice || p.harga_promo || normalPrice);
+  const hasDiscount = normalPrice > discountPrice && discountPrice > 0;
+  const discountPct = hasDiscount ? Math.round(((normalPrice - discountPrice) / normalPrice) * 100) : 0;
+  const mainImg = p.image || p.gambar_produk_1 || '/images/product-butterbalm-duo.jpg';
+
+  return {
+    id: p.id,
+    id_barang: p.id_barang || p.id,
+    sku: p.sku || '',
+    category: categorySlug,
+    categoryLabel: p.category || p.kategori_produk || 'Makeup',
+    group,
+    subcategory,
+    tagSub,
+    brand: 'KOAFY',
+    volume: p.stock ? `Stok ${p.stock}` : '',
+    name: p.name || p.nama_barang || 'Produk Koafy',
+    rating: '4.9',
+    reviews: 95 + ((Number(p.id) || 1) * 37) % 180,
+    badge: discountPct > 0 ? `-${discountPct}%` : '',
+    price: discountPrice,
+    priceFormatted: p.discountPriceFormatted || `Rp ${discountPrice.toLocaleString('id-ID')}`,
+    oldPriceFormatted: hasDiscount ? (p.normalPriceFormatted || `Rp ${normalPrice.toLocaleString('id-ID')}`) : '',
+    stock: Number(p.stock ?? 0),
+    image: mainImg,
+    images: Array.isArray(p.images) && p.images.length > 0 ? p.images : [mainImg],
+    shades: Array.isArray(p.shades) ? p.shades : [],
+    description: p.description || p.deskripsi_barang || '',
+    ingredients: p.ingredients || p.kandungan_ingredients || '',
+    benefits: p.benefits || p.manfaat_utama || '',
+    howToUse: p.howToUse || p.cara_pakai || '',
+    skinType: p.skinType || p.rekomendasi_tipe_kulit || 'Semua Jenis Kulit',
+    skinTypes: parseSkinTypes(p.skinType || p.rekomendasi_tipe_kulit),
+    isPopular: true,
+    isNew: true,
+  };
+}
+
+function onImgError(e) {
+  if (e?.target && !e.target.dataset.fallbackApplied) {
+    e.target.dataset.fallbackApplied = '1';
+    e.target.src = '/images/product-butterbalm-duo.jpg';
+  }
+}
+
+async function fetchCatalogProducts() {
+  isLoadingProducts.value = true;
+  try {
+    const res = await fetch('/api/products?status=active', {
+      headers: { Accept: 'application/json' },
+    });
+    const data = await res.json();
+    if (res.ok && data.success && Array.isArray(data.products)) {
+      allProducts.value = data.products.map(mapDbProduct);
+    }
+  } catch (e) {
+    console.warn('Gagal memuat daftar produk dari database:', e);
+  } finally {
+    isLoadingProducts.value = false;
+  }
+}
+
+onMounted(() => {
+  fetchCatalogProducts();
 });
 
 // Header Title dynamic computation

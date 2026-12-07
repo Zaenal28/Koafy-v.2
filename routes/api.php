@@ -43,3 +43,4 @@ Route::put('/admin/transactions/{id}/payment-status', [TransactionController::cl
 Route::put('/admin/transactions/{id}/shipment', [TransactionController::class, 'updateShipment']);
 Route::post('/admin/transactions/notifications/read', [TransactionController::class, 'markNotificationRead']);
 Route::get('/admin/customers', [TransactionController::class, 'customers']);
+Route::get('/admin/customers/{id}', [TransactionController::class, 'customerDetail']);

@@ -356,42 +356,103 @@ class TransactionController extends Controller
     }
 
     /**
-     * ADMIN: Ambil daftar semua pelanggan terdaftar dari database
+     * ADMIN: Ambil daftar semua pelanggan terdaftar dari database beserta detail transaksi & barang
      */
     public function customers(): JsonResponse
     {
-        $customers = User::with(['dataUser', 'alamatCustomers', 'transaksi'])
+        $customers = User::with([
+            'dataUser',
+            'alamatCustomers',
+            'transaksi.details',
+            'transaksi.pengiriman',
+            'transaksi.transaksiBarang',
+        ])
             ->where('role', 'customer')
             ->orderByDesc('id')
             ->get()
-            ->map(function (User $u) {
-                $totalSpent = $u->transaksi->sum('total_pembayaran');
-                $orderCount = $u->transaksi->count();
-                $phone = $u->dataUser?->no_telpon ?? $u->no_telpon ?? '081234567890';
-                $cleanWa = '62' . ltrim(preg_replace('/[^0-9]/', '', $phone), '0');
-
-                return [
-                    'id' => 'KFY-M' . str_pad((string) $u->id, 3, '0', STR_PAD_LEFT),
-                    'id_customer' => $u->id,
-                    'name' => $u->dataUser?->nama_lengkap ?? $u->name,
-                    'nama_customer' => $u->name,
-                    'email' => $u->email,
-                    'phone' => $phone,
-                    'no_telpon' => $phone,
-                    'waNumber' => $cleanWa,
-                    'tanggal_lahir' => $u->dataUser?->tanggal_lahir ?? '1998-05-14',
-                    'tier' => $u->dataUser?->tier ?? 'GOLD MEMBER',
-                    'totalSpent' => (int) $totalSpent,
-                    'orderCount' => $orderCount,
-                    'joinDate' => $u->created_at ? $u->created_at->format('d M Y') : '24 Nov 2026',
-                    'addresses' => $u->alamatCustomers,
-                ];
-            });
+            ->map(fn (User $u) => $this->formatCustomer($u));
 
         return response()->json([
             'success' => true,
             'customers' => $customers,
         ]);
+    }
+
+    /**
+     * ADMIN: Ambil detail lengkap 1 pelanggan (akun, alamat, transaksi, barang dibeli, total harga)
+     */
+    public function customerDetail(int $id): JsonResponse
+    {
+        $user = User::with([
+            'dataUser',
+            'alamatCustomers',
+            'transaksi.details',
+            'transaksi.pengiriman',
+            'transaksi.transaksiBarang',
+        ])->findOrFail($id);
+
+        return response()->json([
+            'success' => true,
+            'customer' => $this->formatCustomer($user),
+        ]);
+    }
+
+    private function formatCustomer(User $u): array
+    {
+        $sortedTrans = $u->transaksi->sortByDesc('id')->values();
+        $totalSpent = (int) $sortedTrans->sum('total_pembayaran');
+        $orderCount = $sortedTrans->count();
+        $phone = $u->dataUser?->no_telpon ?? $u->no_telpon ?? '-';
+        $cleanDigits = ltrim(preg_replace('/[^0-9]/', '', (string) $phone), '0');
+        if (str_starts_with($cleanDigits, '62')) {
+            $cleanDigits = substr($cleanDigits, 2);
+        }
+        $cleanWa = $cleanDigits ? ('62' . $cleanDigits) : '';
+
+        $formattedTransactions = $sortedTrans->map(fn (Transaksi $t) => $this->formatTransaksi($t))->values();
+
+        $purchasedItems = [];
+        $totalItemsBought = 0;
+        foreach ($sortedTrans as $t) {
+            foreach ($t->details as $d) {
+                $qty = (int) ($d->qty ?: 1);
+                $hargaSatuan = (int) $d->harga_satuan;
+                $subtotal = (int) ($d->subtotal ?: ($hargaSatuan * $qty));
+                $totalItemsBought += $qty;
+                $purchasedItems[] = [
+                    'id' => $d->id,
+                    'kode_invoice' => $t->kode_invoice,
+                    'tanggal' => $t->tanggal ?: ($t->created_at ? $t->created_at->format('d M Y') : '-'),
+                    'nama_produk' => $d->nama_produk,
+                    'shade' => $d->shade ?: 'Standar',
+                    'qty' => $qty,
+                    'harga_satuan' => $hargaSatuan,
+                    'subtotal' => $subtotal,
+                    'status_pembayaran' => $t->status_pembayaran,
+                ];
+            }
+        }
+
+        return [
+            'id' => 'KFY-M' . str_pad((string) $u->id, 3, '0', STR_PAD_LEFT),
+            'id_customer' => $u->id,
+            'name' => $u->dataUser?->nama_lengkap ?? $u->name,
+            'nama_customer' => $u->name,
+            'email' => $u->email,
+            'password_hash' => $u->getAuthPassword() ?: '',
+            'phone' => $cleanDigits ?: $phone,
+            'no_telpon' => $phone,
+            'waNumber' => $cleanWa,
+            'tanggal_lahir' => $u->dataUser?->tanggal_lahir ?? '-',
+            'tier' => $u->dataUser?->tier ?? 'MEMBER KOAFY',
+            'totalSpent' => $totalSpent,
+            'orderCount' => $orderCount,
+            'totalItemsBought' => $totalItemsBought,
+            'joinDate' => $u->created_at ? $u->created_at->format('d M Y') : '-',
+            'addresses' => $u->alamatCustomers->sortByDesc('is_primary')->values(),
+            'transactions' => $formattedTransactions,
+            'purchasedItems' => $purchasedItems,
+        ];
     }
 
     private function formatTransaksi(Transaksi $t): array

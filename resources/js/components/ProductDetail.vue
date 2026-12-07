@@ -79,7 +79,7 @@
         <div class="detail-info-col">
           <!-- Category & Stock Status -->
           <div class="detail-category-row">
-            <span class="detail-category-tag">{{ currentProduct.brand || 'KOAFY PARIS' }}</span>
+            <span class="detail-category-tag">{{ currentProduct.brand || 'KOAFY' }}</span>
             <span class="detail-stock-badge">
               <span class="stock-dot"></span> In Stock (Tersedia)
             </span>
@@ -419,7 +419,7 @@ const currentProduct = computed(() => {
     ? props.product
     : {
         id: 'na-1',
-        brand: 'KOAFY PARIS',
+        brand: 'KOAFY',
         name: 'Koafy Crystal Butterbalm Tint — Rosewood Glow',
         price: 156510,
         priceFormatted: 'Rp 156.510',

@@ -68,8 +68,7 @@
               :class="{ active: currentTab === 'dashboard' }"
               @click="selectTab('dashboard')"
             >
-              <!-- Dashboard Icon (4 rounded grid squares) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="7" height="7" rx="2" />
                 <rect x="14" y="3" width="7" height="7" rx="2" />
                 <rect x="14" y="14" width="7" height="7" rx="2" />
@@ -80,157 +79,8 @@
           </li>
         </ul>
 
-        <!-- 2. CMS & E-COMMERCE -->
-        <div class="sidebar-section-title">CMS &amp; E-COMMERCE</div>
-        <ul class="sidebar-menu-list">
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'homepage-banner' }"
-              @click="selectTab('homepage-banner')"
-            >
-              <!-- Homepage & Banner (Photo / Image Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="3" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <path d="M21 15l-5-5L5 21" />
-              </svg>
-              <span>Homepage &amp; Banner</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'faq' }"
-              @click="selectTab('faq')"
-            >
-              <!-- Kelola FAQ (Question Circle Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-              <span>Kelola FAQ</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'flash-sale' }"
-              @click="selectTab('flash-sale')"
-            >
-              <!-- Kelola Flash Sale (Lightning Bolt Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-              <span>Kelola Flash Sale</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'rating' }"
-              @click="selectTab('rating')"
-            >
-              <!-- Kelola Rating (Star Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-              </svg>
-              <span>Kelola Rating</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'instagram' }"
-              @click="selectTab('instagram')"
-            >
-              <!-- Kelola Instagram (Instagram Camera Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-              <span>Kelola Instagram</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'video' }"
-              @click="selectTab('video')"
-            >
-              <!-- Kelola Video (Video Camera Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="23 7 16 12 23 17 23 7" />
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-              </svg>
-              <span>Kelola Video</span>
-            </button>
-          </li>
-        </ul>
-
-        <!-- 3. KATALOG & STOK -->
-        <div class="sidebar-section-title">KATALOG &amp; STOK</div>
-        <ul class="sidebar-menu-list">
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'products' }"
-              @click="selectTab('products')"
-            >
-              <!-- Produk & Katalog (Shopping Bag Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <path d="M16 10a4 4 0 01-8 0" />
-              </svg>
-              <span>Produk &amp; Katalog</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'categories' }"
-              @click="selectTab('categories')"
-            >
-              <!-- Kelola Kategori (Layers Stack Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 17 12 22 22 17" />
-                <polyline points="2 12 12 17 22 12" />
-              </svg>
-              <span>Kelola Kategori</span>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="sidebar-menu-item"
-              :class="{ active: currentTab === 'stock' }"
-              @click="selectTab('stock')"
-            >
-              <!-- Stok & Inventori (Stacked Boxes Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="21 8 21 21 3 21 3 8" />
-                <rect x="1" y="3" width="22" height="5" />
-                <line x1="10" y1="12" x2="14" y2="12" />
-              </svg>
-              <span>Stok &amp; Inventori</span>
-            </button>
-          </li>
-        </ul>
-
-        <!-- 4. TRANSAKSI & KURIR -->
-        <div class="sidebar-section-title">TRANSAKSI &amp; KURIR</div>
+        <!-- 2. TOKO & TRANSAKSI -->
+        <div class="sidebar-section-title">TOKO &amp; TRANSAKSI</div>
         <ul class="sidebar-menu-list">
           <li>
             <button
@@ -239,12 +89,12 @@
               :class="{ active: currentTab === 'orders' }"
               @click="selectTab('orders')"
             >
-              <!-- Pesanan & Pembayaran (Credit Card Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                 <line x1="1" y1="10" x2="23" y2="10" />
               </svg>
-              <span>Pesanan &amp; Pembayar...</span>
+              <span>Pesanan</span>
+              <span v-if="pendingOrdersCount > 0" class="sidebar-menu-badge">{{ pendingOrdersCount }}</span>
             </button>
           </li>
           <li>
@@ -254,8 +104,7 @@
               :class="{ active: currentTab === 'shipping' }"
               @click="selectTab('shipping')"
             >
-              <!-- Pengiriman & Resi (Delivery Truck Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="1" y="3" width="15" height="13" />
                 <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
                 <circle cx="5.5" cy="18.5" r="2.5" />
@@ -264,11 +113,22 @@
               <span>Pengiriman &amp; Resi</span>
             </button>
           </li>
-        </ul>
-
-        <!-- 5. PELANGGAN & MARKETING -->
-        <div class="sidebar-section-title">PELANGGAN &amp; MARKETING</div>
-        <ul class="sidebar-menu-list">
+          <li>
+            <button
+              type="button"
+              class="sidebar-menu-item"
+              :class="{ active: currentTab === 'products' }"
+              @click="selectTab('products')"
+            >
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 01-8 0" />
+              </svg>
+              <span>Produk &amp; Katalog</span>
+              <span class="sidebar-menu-count">{{ catalogProducts.length }}</span>
+            </button>
+          </li>
           <li>
             <button
               type="button"
@@ -276,14 +136,31 @@
               :class="{ active: currentTab === 'customers' }"
               @click="selectTab('customers')"
             >
-              <!-- Data Pelanggan (Users Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
                 <circle cx="9" cy="7" r="4" />
                 <path d="M23 21v-2a4 4 0 00-3-3.87" />
                 <path d="M16 3.13a4 4 0 010 7.75" />
               </svg>
               <span>Data Pelanggan</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- 3. PROMO & TAMPILAN -->
+        <div class="sidebar-section-title">PROMO &amp; TAMPILAN</div>
+        <ul class="sidebar-menu-list">
+          <li>
+            <button
+              type="button"
+              class="sidebar-menu-item"
+              :class="{ active: currentTab === 'flash-sale' }"
+              @click="selectTab('flash-sale')"
+            >
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span>Flash Sale</span>
             </button>
           </li>
           <li>
@@ -293,12 +170,41 @@
               :class="{ active: currentTab === 'vouchers' }"
               @click="selectTab('vouchers')"
             >
-              <!-- Voucher & Promo (Ticket / Tag Outline) -->
-              <svg class="sidebar-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z" />
                 <line x1="7" y1="7" x2="7.01" y2="7" />
               </svg>
               <span>Voucher &amp; Promo</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="sidebar-menu-item"
+              :class="{ active: currentTab === 'homepage-banner' }"
+              @click="selectTab('homepage-banner')"
+            >
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <path d="M21 15l-5-5L5 21" />
+              </svg>
+              <span>Banner Beranda</span>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="sidebar-menu-item"
+              :class="{ active: currentTab === 'categories' }"
+              @click="selectTab('categories')"
+            >
+              <svg class="sidebar-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              <span>Kategori Produk</span>
             </button>
           </li>
         </ul>
@@ -310,10 +216,10 @@
             class="btn-exit-admin"
             @click="$emit('go-to-store')"
           >
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
             </svg>
-            <span>Ke Toko E-Commerce</span>
+            <span>Lihat Website Toko</span>
           </button>
         </div>
       </nav>
@@ -321,38 +227,28 @@
 
     <!-- MAIN ADMIN CONTENT AREA -->
     <main class="admin-main-panel">
-      <!-- Admin Top Navigation Bar -->
+      <!-- Clean Single Admin Topbar -->
       <div class="admin-topbar">
         <div class="admin-topbar-left">
           <h1 class="admin-page-title">{{ tabTitle }}</h1>
-          <p class="admin-page-subtitle">Kelola konten katalog, stok, dan penjualan toko Koafy by HSK Secret</p>
+          <p class="admin-page-subtitle">{{ tabSubtitle }}</p>
         </div>
 
         <div class="admin-topbar-right">
-          <!-- Store Link Pill -->
+          <!-- Store Link Button -->
           <button
             type="button"
             class="admin-top-btn store-btn"
             title="Buka Website E-Commerce"
             @click="$emit('go-to-store')"
           >
-            <span>🛍️ Lihat Website Toko</span>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+            <span>Lihat Toko</span>
           </button>
 
-          <!-- Search Bar -->
-          <div class="admin-search-wrap">
-            <svg width="16" height="16" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-            </svg>
-            <input
-              v-model="adminSearch"
-              type="text"
-              placeholder="Cari pesanan, produk, pelanggan..."
-              class="admin-search-input"
-            />
-          </div>
-
-          <!-- Notification Bell (Notif Transaksi Masuk) -->
+          <!-- Notification Bell -->
           <div style="position: relative;">
             <button
               type="button"
@@ -360,7 +256,7 @@
               :title="`${unreadNotifCount} Notifikasi Transaksi Baru`"
               @click="toggleNotifDropdown"
             >
-              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
               </svg>
               <span v-if="unreadNotifCount > 0" class="admin-notif-badge-count">{{ unreadNotifCount }}</span>
@@ -370,7 +266,7 @@
             <div v-if="isNotifDropdownOpen" class="admin-notif-dropdown-card" @click.stop>
               <div class="notif-dropdown-header">
                 <div>
-                  <strong>Notifikasi Transaksi Masuk</strong>
+                  <strong>Notifikasi Transaksi</strong>
                   <small style="display:block; color:#6B7280; font-size:11px;">{{ unreadNotifCount }} transaksi menunggu dicek</small>
                 </div>
                 <button
@@ -417,17 +313,17 @@
             </div>
           </div>
 
-          <!-- Admin Avatar & JWT Info -->
+          <!-- Compact Admin Profile & Logout -->
           <div class="admin-user-pill">
             <div class="admin-user-avatar">AK</div>
             <div class="admin-user-info">
               <span class="admin-user-name">{{ adminUser.name || 'Admin Koafy' }}</span>
-              <span class="admin-user-role">{{ adminUser.email || 'admin.koafy@gmail.com' }} • JWT</span>
+              <span class="admin-user-role">Administrator</span>
             </div>
             <button
               type="button"
               class="btn-admin-logout-mini"
-              title="Logout dari Sesi JWT Admin"
+              title="Keluar dari Admin Panel"
               @click="$emit('admin-logout')"
             >
               Keluar
@@ -440,64 +336,60 @@
            TAB 1: DASHBOARD UTAMA
            ================================================================= -->
       <section v-if="currentTab === 'dashboard'" class="admin-tab-body">
-        <!-- 4 Metric Cards -->
+        <!-- 4 Live Metric Cards -->
         <div class="admin-metrics-grid">
           <div class="metric-card">
             <div class="metric-card-header">
-              <span class="metric-title">Total Penjualan Bulan Ini</span>
-              <span class="metric-badge green">+18.4%</span>
+              <span class="metric-title">Total Penjualan</span>
+              <span class="metric-badge green">{{ paidOrdersCount }} Lunas</span>
             </div>
-            <div class="metric-value">Rp 128.450.000</div>
+            <div class="metric-value">Rp {{ formatRupiah(totalSalesAmount) }}</div>
             <div class="metric-footer">
-              <span>Target: Rp 150.000.000</span>
-              <span class="metric-subtext">Dari 142 transaksi lunas</span>
+              <span>Dari transaksi terverifikasi</span>
             </div>
           </div>
 
           <div class="metric-card">
             <div class="metric-card-header">
-              <span class="metric-title">Pesanan &amp; Pengiriman</span>
-              <span class="metric-badge pink">12 Perlu Kirim</span>
+              <span class="metric-title">Pesanan Masuk</span>
+              <span class="metric-badge pink">{{ pendingOrdersCount }} Perlu Cek</span>
             </div>
-            <div class="metric-value">142 Pesanan</div>
+            <div class="metric-value">{{ recentOrders.length }} Pesanan</div>
             <div class="metric-footer">
-              <span>8 Menunggu Verifikasi</span>
-              <span class="metric-subtext">122 Pesanan Selesai</span>
+              <span>Siap diverifikasi &amp; dikirim</span>
             </div>
           </div>
 
           <div class="metric-card">
             <div class="metric-card-header">
-              <span class="metric-title">Pelanggan Terdaftar</span>
-              <span class="metric-badge blue">+35 Member Baru</span>
+              <span class="metric-title">Produk Katalog</span>
+              <span class="metric-badge orange">{{ lowStockCount }} Stok Menipis</span>
             </div>
-            <div class="metric-value">1,248 Member</div>
+            <div class="metric-value">{{ catalogProducts.length }} Produk</div>
             <div class="metric-footer">
-              <span>94% No WhatsApp Aktif</span>
-              <span class="metric-subtext">82% Repeat Buyer</span>
+              <span>{{ activeProductsCount }} produk aktif dijual</span>
             </div>
           </div>
 
           <div class="metric-card">
             <div class="metric-card-header">
-              <span class="metric-title">Katalog &amp; Inventori</span>
-              <span class="metric-badge orange">3 Butuh Restock</span>
+              <span class="metric-title">Pelanggan</span>
+              <span class="metric-badge blue">Member</span>
             </div>
-            <div class="metric-value">24 SKU Produk</div>
+            <div class="metric-value">{{ customersList.length }} Akun</div>
             <div class="metric-footer">
-              <span>6 Kategori Aktif</span>
-              <span class="metric-subtext">2 Banner Slider Aktif</span>
+              <span>Pelanggan terdaftar di toko</span>
             </div>
           </div>
         </div>
 
-        <!-- Quick Management Actions -->
+        <!-- Quick Management Actions (3 Tugas Utama) -->
         <div class="admin-quick-actions">
-          <button type="button" class="quick-action-card" @click="selectTab('homepage-banner')">
-            <span class="quick-action-icon">🖼️</span>
+          <button type="button" class="quick-action-card" @click="selectTab('orders')">
+            <span class="quick-action-icon">💳</span>
             <div class="quick-action-text">
-              <strong>Homepage &amp; Banner</strong>
-              <small>Kelola 2 slide banner hero, teks kampanye &amp; voucher</small>
+              <strong>Cek Pesanan &amp; Pembayaran</strong>
+              <small>Verifikasi bukti transfer &amp; ubah status lunas</small>
             </div>
             <span class="quick-action-arrow">&rarr;</span>
           </button>
@@ -505,17 +397,17 @@
           <button type="button" class="quick-action-card" @click="selectTab('products')">
             <span class="quick-action-icon">💄</span>
             <div class="quick-action-text">
-              <strong>Produk &amp; Katalog</strong>
-              <small>Update harga, diskon harga coret, stok &amp; shade warna</small>
+              <strong>Kelola Produk &amp; Katalog</strong>
+              <small>Tambah produk, atur harga, stok &amp; varian shade</small>
             </div>
             <span class="quick-action-arrow">&rarr;</span>
           </button>
 
-          <button type="button" class="quick-action-card" @click="selectTab('vouchers')">
-            <span class="quick-action-icon">🏷️</span>
+          <button type="button" class="quick-action-card" @click="selectTab('shipping')">
+            <span class="quick-action-icon">📦</span>
             <div class="quick-action-text">
-              <strong>Voucher &amp; Promo 50K</strong>
-              <small>Kelola voucher potongan belanja &amp; flash sale</small>
+              <strong>Input Resi &amp; Cetak Slip</strong>
+              <small>Masukkan no. resi kurir &amp; cetak label 100×150 mm</small>
             </div>
             <span class="quick-action-arrow">&rarr;</span>
           </button>
@@ -525,8 +417,8 @@
         <div class="admin-card-table-wrap">
           <div class="card-table-header">
             <div>
-              <h2 class="card-table-title">Pesanan &amp; Pembayaran Terbaru</h2>
-              <p class="card-table-subtitle">Data transaksi masuk yang terhubung langsung dengan nomor WhatsApp pembeli</p>
+              <h2 class="card-table-title">Pesanan Terbaru</h2>
+              <p class="card-table-subtitle">Daftar transaksi terbaru yang masuk dari pelanggan</p>
             </div>
             <button
               type="button"
@@ -544,14 +436,19 @@
                   <th>No. Pesanan</th>
                   <th>Pelanggan</th>
                   <th>No. WhatsApp</th>
-                  <th>Produk Dipesan</th>
-                  <th>Total Tagihan</th>
-                  <th>Status Pesanan</th>
+                  <th>Produk</th>
+                  <th>Total</th>
+                  <th>Status</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="order in recentOrders" :key="order.id">
+                <tr v-if="recentOrders.length === 0">
+                  <td colspan="7" class="admin-empty-row">
+                    Belum ada pesanan masuk. Transaksi baru dari pelanggan akan muncul otomatis di sini.
+                  </td>
+                </tr>
+                <tr v-for="order in recentOrders.slice(0, 5)" :key="order.id">
                   <td><strong class="order-id">{{ order.id }}</strong></td>
                   <td>
                     <div class="order-buyer">
@@ -655,22 +552,10 @@
       </section>
 
       <!-- =================================================================
-           TAB 3: PRODUK & KATALOG (REF GAMBAR MANAJEMEN PRODUK & KATALOG)
+           TAB 3: PRODUK & KATALOG
            ================================================================= -->
       <section v-else-if="currentTab === 'products'" class="admin-tab-body">
         <div class="admin-card-table-wrap">
-
-          <!-- Top Bar: Header Title + Subtitle + Admin Pill -->
-          <div class="catalog-manage-header">
-            <div>
-              <h2 class="card-table-title" style="font-size: 20px; font-weight: 800; color: #111827; margin: 0;">Manajemen Produk &amp; Katalog</h2>
-              <p class="card-table-subtitle" style="font-size: 13px; color: #6B7280; margin: 4px 0 0 0;">Kelola operasional e-commerce real-time</p>
-            </div>
-            <div class="header-admin-pill">
-              <span class="admin-avatar-mini">👤</span>
-              <span class="admin-pill-name">Admin</span>
-            </div>
-          </div>
 
           <!-- Controls Bar: Search + Category Filter + Add Product Button -->
           <div class="catalog-controls-bar">
@@ -683,7 +568,7 @@
                 <input
                   v-model="productSearchQuery"
                   type="text"
-                  placeholder="Cari produk / SKU.."
+                  placeholder="Cari nama produk atau SKU..."
                   class="catalog-search-input"
                 />
               </div>
@@ -691,7 +576,7 @@
               <!-- Category Dropdown Filter -->
               <div class="category-select-wrap">
                 <select v-model="selectedCategoryFilter" class="catalog-cat-select" aria-label="Filter Kategori">
-                  <option value="all">-- Semua Kategori --</option>
+                  <option value="all">Semua Kategori</option>
                   <option value="Skincare">Skincare</option>
                   <option value="Makeup">Makeup</option>
                   <option value="Hair Care">Hair Care</option>
@@ -700,63 +585,39 @@
               </div>
             </div>
 
-            <!-- Add Product Button (Pink) -->
+            <!-- Add Product Button -->
             <button
               type="button"
               class="btn-add-product-pink"
               @click="openAddProductModal"
             >
-              + Tambah Produk Baru
+              + Tambah Produk
             </button>
           </div>
 
-          <!-- Table Container (Responsive) -->
+          <!-- Clean 6-Column Product Table (No Horizontal Cramping) -->
           <div class="table-responsive catalog-table-scroll">
             <table class="catalog-admin-table">
               <thead>
                 <tr>
-                  <th class="th-sortable" @click="handleProductSort('name')">
+                  <th class="th-sortable th-col-product" @click="handleProductSort('name')">
                     <span>Produk</span>
                     <span class="sort-arrows">↑↓</span>
                   </th>
-                  <th class="th-sortable" @click="handleProductSort('sku')">
-                    <span>SKU</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('category')">
-                    <span>Kategori</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('normalPrice')">
-                    <span>Harga Normal</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
                   <th class="th-sortable" @click="handleProductSort('discountPrice')">
-                    <span>Harga Diskon</span>
+                    <span>Harga</span>
                     <span class="sort-arrows">↑↓</span>
                   </th>
                   <th class="th-sortable" @click="handleProductSort('stock')">
                     <span>Stok</span>
                     <span class="sort-arrows">↑↓</span>
                   </th>
+                  <th class="th-sortable" @click="handleProductSort('tglExpired')">
+                    <span>Kedaluwarsa</span>
+                    <span class="sort-arrows">↑↓</span>
+                  </th>
                   <th class="th-sortable" @click="handleProductSort('status')">
                     <span>Status</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('tglMasuk')">
-                    <span>Tgl Masuk</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('tglExpired')">
-                    <span>Tgl Expired</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('masaBerlaku')">
-                    <span>Masa Berlaku</span>
-                    <span class="sort-arrows">↑↓</span>
-                  </th>
-                  <th class="th-sortable" @click="handleProductSort('statusExpired')">
-                    <span>Status Expired</span>
                     <span class="sort-arrows">↑↓</span>
                   </th>
                   <th class="th-actions">Aksi</th>
@@ -764,80 +625,71 @@
               </thead>
               <tbody>
                 <tr v-for="prod in paginatedProducts" :key="prod.id">
-                  <!-- 1. Produk (Image + Name) -->
+                  <!-- 1. Produk (Thumb + Readable Name + SKU & Category) -->
                   <td>
                     <div class="product-cell-group">
-                      <img :src="prod.image" :alt="prod.name" class="table-product-thumb" />
-                      <span class="table-product-name" :title="prod.name">{{ prod.name }}</span>
+                      <img
+                        :src="prod.image"
+                        :alt="prod.name"
+                        class="table-product-thumb"
+                        @error="onImgError"
+                      />
+                      <div class="product-cell-meta">
+                        <span class="table-product-name" :title="prod.name">{{ prod.name }}</span>
+                        <span class="product-meta-sub">{{ prod.sku }} &middot; {{ prod.category }}</span>
+                      </div>
                     </div>
                   </td>
 
-                  <!-- 2. SKU -->
+                  <!-- 2. Harga (Promo + Strikethrough Normal) -->
                   <td>
-                    <span class="sku-cell-text">{{ prod.sku }}</span>
+                    <div class="price-stack-cell">
+                      <span class="price-discount-cell">{{ prod.discountPriceFormatted }}</span>
+                      <span
+                        v-if="prod.normalPriceFormatted && prod.normalPriceFormatted !== prod.discountPriceFormatted"
+                        class="price-normal-strike"
+                      >
+                        {{ prod.normalPriceFormatted }}
+                      </span>
+                    </div>
                   </td>
 
-                  <!-- 3. Kategori -->
-                  <td>
-                    <span class="cat-cell-text">{{ prod.category }}</span>
-                  </td>
-
-                  <!-- 4. Harga Normal -->
-                  <td>
-                    <span class="price-normal-cell">{{ prod.normalPriceFormatted }}</span>
-                  </td>
-
-                  <!-- 5. Harga Diskon (Pink Rose) -->
-                  <td>
-                    <span class="price-discount-cell">{{ prod.discountPriceFormatted }}</span>
-                  </td>
-
-                  <!-- 6. Stok (Green or Red if <= 5) -->
+                  <!-- 3. Stok -->
                   <td>
                     <span :class="['stock-badge-cell', prod.stock <= 5 ? 'danger' : 'safe']">
                       {{ prod.stock }} PCS
                     </span>
                   </td>
 
-                  <!-- 7. Status (ACTIVE pill) -->
+                  <!-- 4. Kedaluwarsa (Tanggal + Badge + Sisa Masa Berlaku) -->
+                  <td>
+                    <div class="expiry-stack-cell">
+                      <div class="expiry-top-row">
+                        <span class="date-cell-text">{{ prod.tglExpired }}</span>
+                        <span :class="['expired-status-pill', (prod.statusExpired || 'safe').toLowerCase()]">
+                          {{ prod.statusExpired }}
+                        </span>
+                      </div>
+                      <span class="remaining-sub-text">{{ prod.masaBerlaku }}</span>
+                    </div>
+                  </td>
+
+                  <!-- 5. Status -->
                   <td>
                     <button
                       type="button"
                       class="btn-status-active-pill"
                       :class="{ inactive: prod.status !== 'ACTIVE' }"
-                      :title="'Klik untuk toggle status'"
+                      title="Klik untuk ubah status aktif/nonaktif"
                       @click="toggleProductActive(prod)"
                     >
                       {{ prod.status }}
                     </button>
                   </td>
 
-                  <!-- 8. Tgl Masuk -->
-                  <td>
-                    <span class="date-cell-text">{{ prod.tglMasuk }}</span>
-                  </td>
-
-                  <!-- 9. Tgl Expired -->
-                  <td>
-                    <span class="date-cell-text">{{ prod.tglExpired }}</span>
-                  </td>
-
-                  <!-- 10. Masa Berlaku -->
-                  <td>
-                    <span class="remaining-cell-text">{{ prod.masaBerlaku }}</span>
-                  </td>
-
-                  <!-- 11. Status Expired (SAFE, WARNING, DANGER, EXPIRED) -->
-                  <td>
-                    <span :class="['expired-status-pill', prod.statusExpired.toLowerCase()]">
-                      {{ prod.statusExpired }}
-                    </span>
-                  </td>
-
-                  <!-- 12. Aksi (3 icons: Eye, Pencil, Trash) -->
+                  <!-- 6. Aksi -->
                   <td>
                     <div class="row-actions-group">
-                      <!-- View / Eye -->
                       <button
                         type="button"
                         class="icon-action-btn view"
@@ -850,7 +702,6 @@
                         </svg>
                       </button>
 
-                      <!-- Edit / Pencil -->
                       <button
                         type="button"
                         class="icon-action-btn edit"
@@ -862,7 +713,6 @@
                         </svg>
                       </button>
 
-                      <!-- Delete / Trash -->
                       <button
                         type="button"
                         class="icon-action-btn delete"
@@ -878,7 +728,7 @@
                 </tr>
 
                 <tr v-if="filteredCatalogProducts.length === 0">
-                  <td colspan="12" style="text-align: center; padding: 40px; color: #9CA3AF;">
+                  <td colspan="6" class="admin-empty-row">
                     Tidak ada produk yang cocok dengan pencarian atau filter kategori.
                   </td>
                 </tr>
@@ -886,20 +736,20 @@
             </table>
           </div>
 
-          <!-- Table Footer: entries per page, showing entries, pagination (Ref Gambar) -->
+          <!-- Table Footer: entries per page, showing entries, pagination -->
           <div class="catalog-table-footer">
             <div class="footer-entries-select">
-              <select v-model.number="entriesPerPage" class="entries-select" aria-label="Entries per page">
+              <select v-model.number="entriesPerPage" class="entries-select" aria-label="Jumlah data per halaman">
                 <option :value="5">5</option>
                 <option :value="8">8</option>
                 <option :value="10">10</option>
                 <option :value="25">25</option>
               </select>
-              <span>entries per page</span>
+              <span>produk per halaman</span>
             </div>
 
             <div class="footer-showing-info">
-              Showing <strong>{{ showingStart }}</strong> to <strong>{{ showingEnd }}</strong> of <strong>{{ filteredCatalogProducts.length }}</strong> entries
+              Menampilkan <strong>{{ showingStart }}–{{ showingEnd }}</strong> dari <strong>{{ filteredCatalogProducts.length }}</strong> produk
             </div>
 
             <div class="footer-pagination">
@@ -1209,35 +1059,49 @@
                 Cek bukti transfer, ubah status menjadi Pembayaran Berhasil, cetak resi slip barang, dan input nomor resi kurir secara manual
               </p>
             </div>
-            <div class="table-filter-group">
-              <button
-                type="button"
-                :class="['filter-btn', { active: orderFilter === 'all' }]"
-                @click="orderFilter = 'all'"
-              >
-                Semua ({{ recentOrders.length }})
-              </button>
-              <button
-                type="button"
-                :class="['filter-btn', { active: orderFilter === 'pending' }]"
-                @click="orderFilter = 'pending'"
-              >
-                Perlu Verifikasi
-              </button>
-              <button
-                type="button"
-                :class="['filter-btn', { active: orderFilter === 'paid' }]"
-                @click="orderFilter = 'paid'"
-              >
-                Pembayaran Berhasil
-              </button>
-              <button
-                type="button"
-                :class="['filter-btn', { active: orderFilter === 'shipping' }]"
-                @click="orderFilter = 'shipping'"
-              >
-                Sudah Dikirim
-              </button>
+            <div class="orders-header-controls">
+              <div class="search-box-wrap orders-search-box">
+                <svg class="search-box-icon" width="15" height="15" fill="none" stroke="#9CA3AF" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+                <input
+                  v-model="adminSearch"
+                  type="text"
+                  placeholder="Cari invoice, pembeli, resi..."
+                  class="catalog-search-input"
+                />
+              </div>
+
+              <div class="table-filter-group">
+                <button
+                  type="button"
+                  :class="['filter-btn', { active: orderFilter === 'all' }]"
+                  @click="orderFilter = 'all'"
+                >
+                  Semua ({{ recentOrders.length }})
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-btn', { active: orderFilter === 'pending' }]"
+                  @click="orderFilter = 'pending'"
+                >
+                  Perlu Verifikasi
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-btn', { active: orderFilter === 'paid' }]"
+                  @click="orderFilter = 'paid'"
+                >
+                  Lunas
+                </button>
+                <button
+                  type="button"
+                  :class="['filter-btn', { active: orderFilter === 'shipping' }]"
+                  @click="orderFilter = 'shipping'"
+                >
+                  Dikirim
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1248,15 +1112,20 @@
                   <th>No. Invoice</th>
                   <th>Tanggal</th>
                   <th>Pelanggan &amp; Alamat</th>
-                  <th>No. WhatsApp</th>
+                  <th>WhatsApp</th>
                   <th>Barang &amp; Qty</th>
-                  <th>Jasa Kirim &amp; No. Resi</th>
-                  <th>Total Pembayaran</th>
-                  <th>Status Pembayaran</th>
-                  <th style="text-align: right;">Aksi Admin</th>
+                  <th>Kurir &amp; Resi</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Aksi</th>
                 </tr>
               </thead>
               <tbody>
+                <tr v-if="filteredOrders.length === 0">
+                  <td colspan="9" class="admin-empty-row">
+                    Belum ada pesanan yang sesuai filter. Pesanan baru dari pelanggan akan muncul di sini.
+                  </td>
+                </tr>
                 <tr v-for="ord in filteredOrders" :key="ord.id">
                   <td>
                     <strong style="color:#111827;">{{ ord.id }}</strong>
@@ -1267,7 +1136,7 @@
                     <div class="order-buyer">
                       <strong>{{ ord.buyer }}</strong>
                       <small style="max-width: 210px; display: block; white-space: normal; color:#6B7280; line-height:1.3;">
-                        {{ ord.alamat || 'Jl. Senopati No. 45, Jakarta Selatan' }}
+                        {{ ord.alamat || '-' }}
                       </small>
                     </div>
                   </td>
@@ -1285,14 +1154,14 @@
                     <div>
                       <strong>{{ ord.items_summary || ord.items }}</strong>
                       <small style="display:block; color:#F51487; font-weight:700;">
-                        Total: {{ ord.total_qty || 1 }} Barang (PCS)
+                        Total: {{ ord.total_qty || 1 }} PCS
                       </small>
                     </div>
                   </td>
                   <td>
                     <div style="display:flex; flex-direction:column; gap:4px;">
                       <span class="resi-badge">{{ ord.courier }}: <strong>{{ ord.trackingNo }}</strong></span>
-                      <small style="font-size:11px; color:#6B7280;">Status: {{ ord.status_pengiriman || 'Sedang Dikemas' }}</small>
+                      <small style="font-size:11px; color:#6B7280;">{{ ord.status_pengiriman || 'Sedang Dikemas' }}</small>
                     </div>
                   </td>
                   <td>
@@ -1307,7 +1176,7 @@
                       <button
                         type="button"
                         class="btn-admin-pink-sm"
-                        title="Cek Transaksi, Ubah Status Pembayaran Berhasil & Input Resi Manual"
+                        title="Verifikasi Pembayaran & Input Resi"
                         @click="handleOrderAction(ord)"
                       >
                         🔍 Cek &amp; Resi
@@ -1315,7 +1184,7 @@
                       <button
                         type="button"
                         class="btn-outline-sm"
-                        title="Cetak Resi Slip Barang yang Dibeli"
+                        title="Cetak Packing Slip 100x150 mm"
                         @click="openPrintReceiptModal(ord)"
                       >
                         🖨️ Cetak Slip
@@ -1330,14 +1199,296 @@
       </section>
 
       <!-- =================================================================
-           TAB 7: DATA PELANGGAN
+           TAB 7: DATA PELANGGAN (LIST + HALAMAN DETAIL CUSTOMER)
            ================================================================= -->
       <section v-else-if="currentTab === 'customers'" class="admin-tab-body">
-        <div class="admin-card-table-wrap">
+        <!-- A. HALAMAN DETAIL DATA CUSTOMER -->
+        <div v-if="selectedCustomer" class="customer-detail-page">
+          <!-- Header & Back Button -->
+          <div class="customer-detail-topbar">
+            <button
+              type="button"
+              class="btn-back-customer-list"
+              @click="closeCustomerDetail"
+            >
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span>Kembali ke Data Pelanggan</span>
+            </button>
+
+            <a
+              v-if="selectedCustomer.waNumber"
+              :href="`https://wa.me/${selectedCustomer.waNumber}`"
+              target="_blank"
+              rel="noopener"
+              class="wa-link-badge"
+            >
+              💬 Hubungi via WhatsApp (+62 {{ selectedCustomer.phone }})
+            </a>
+          </div>
+
+          <!-- Profile Banner -->
+          <div class="customer-profile-banner">
+            <div class="customer-profile-avatar">
+              {{ getCustomerInitials(selectedCustomer.name) }}
+            </div>
+            <div class="customer-profile-heading">
+              <div class="customer-profile-name-row">
+                <h2>{{ selectedCustomer.name }}</h2>
+                <span class="customer-id-badge">#{{ selectedCustomer.id }}</span>
+                <span class="status-pill pink">{{ selectedCustomer.tier }}</span>
+              </div>
+              <p class="customer-profile-sub">
+                {{ selectedCustomer.email }} &middot; Terdaftar sejak {{ selectedCustomer.joinDate }}
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Summary KPI Cards -->
+          <div class="customer-kpi-grid">
+            <div class="customer-kpi-card highlight">
+              <span class="customer-kpi-label">Total Harga Pernah Dibeli</span>
+              <strong class="customer-kpi-value pink">Rp {{ formatRupiah(selectedCustomer.totalSpent) }}</strong>
+              <small class="customer-kpi-hint">Akumulasi seluruh transaksi</small>
+            </div>
+            <div class="customer-kpi-card">
+              <span class="customer-kpi-label">Total Transaksi</span>
+              <strong class="customer-kpi-value">{{ selectedCustomer.orderCount || 0 }} Transaksi</strong>
+              <small class="customer-kpi-hint">Riwayat pesanan tercatat</small>
+            </div>
+            <div class="customer-kpi-card">
+              <span class="customer-kpi-label">Total Barang Dibeli</span>
+              <strong class="customer-kpi-value">{{ selectedCustomer.totalItemsBought || 0 }} PCS</strong>
+              <small class="customer-kpi-hint">Total kuantitas produk</small>
+            </div>
+            <div class="customer-kpi-card">
+              <span class="customer-kpi-label">Alamat Tersimpan</span>
+              <strong class="customer-kpi-value">{{ (selectedCustomer.addresses || []).length }} Alamat</strong>
+              <small class="customer-kpi-hint">Daftar alamat pengiriman</small>
+            </div>
+          </div>
+
+          <!-- 2-Column Info Grid: Akun Customer & Daftar Alamat -->
+          <div class="customer-info-grid">
+            <!-- Card 1: Informasi Akun Customer -->
+            <div class="admin-card-table-wrap customer-info-card">
+              <div class="customer-section-head">
+                <h3>Informasi Akun Customer</h3>
+                <span class="customer-section-tag">Data Pribadi</span>
+              </div>
+
+              <div class="customer-field-list">
+                <div class="customer-field-row">
+                  <span class="customer-field-label">Nama Akun</span>
+                  <strong class="customer-field-val">{{ selectedCustomer.name }}</strong>
+                </div>
+                <div class="customer-field-row">
+                  <span class="customer-field-label">Email / Gmail</span>
+                  <strong class="customer-field-val">{{ selectedCustomer.email }}</strong>
+                </div>
+                <div class="customer-field-row">
+                  <span class="customer-field-label">Password</span>
+                  <div class="customer-password-val">
+                    <code v-if="showCustomerPasswordHash" class="customer-password-hash">
+                      {{ selectedCustomer.password_hash || '(Belum diatur)' }}
+                    </code>
+                    <span v-else class="customer-password-masked">••••••••••••</span>
+                    <span class="customer-bcrypt-pill">Terenkripsi</span>
+                    <button
+                      type="button"
+                      class="btn-toggle-pw-hash"
+                      @click="showCustomerPasswordHash = !showCustomerPasswordHash"
+                    >
+                      {{ showCustomerPasswordHash ? 'Sembunyikan' : 'Lihat Hash' }}
+                    </button>
+                  </div>
+                </div>
+                <div class="customer-field-row">
+                  <span class="customer-field-label">No. HP / WhatsApp</span>
+                  <strong class="customer-field-val">
+                    <a
+                      v-if="selectedCustomer.waNumber"
+                      :href="`https://wa.me/${selectedCustomer.waNumber}`"
+                      target="_blank"
+                      rel="noopener"
+                      class="customer-wa-inline"
+                    >
+                      +62 {{ selectedCustomer.phone }}
+                    </a>
+                    <span v-else>{{ selectedCustomer.no_telpon || '-' }}</span>
+                  </strong>
+                </div>
+                <div class="customer-field-row">
+                  <span class="customer-field-label">Terdaftar Sejak</span>
+                  <strong class="customer-field-val">{{ selectedCustomer.joinDate }}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Data Alamat Pengiriman -->
+            <div class="admin-card-table-wrap customer-info-card">
+              <div class="customer-section-head">
+                <h3>Data Alamat Customer</h3>
+                <span class="customer-section-tag">{{ (selectedCustomer.addresses || []).length }} Alamat</span>
+              </div>
+
+              <div v-if="!selectedCustomer.addresses || selectedCustomer.addresses.length === 0" class="customer-empty-box">
+                Customer ini belum menambahkan data alamat pengiriman.
+              </div>
+
+              <div v-else class="customer-address-list">
+                <div
+                  v-for="(addr, idx) in selectedCustomer.addresses"
+                  :key="addr.id || idx"
+                  class="customer-address-item"
+                  :class="{ primary: addr.is_primary }"
+                >
+                  <div class="customer-address-top">
+                    <strong>{{ addr.label_alamat || 'Alamat Pengiriman' }}</strong>
+                    <span v-if="addr.is_primary" class="customer-primary-pill">Alamat Utama</span>
+                  </div>
+                  <div class="customer-address-recipient">
+                    {{ addr.nama_penerima }} &middot; {{ addr.no_telpon }}
+                  </div>
+                  <p class="customer-address-full">
+                    {{ addr.alamat_penerima }}
+                    <span v-if="addr.kecamatan">, {{ addr.kecamatan }}</span>
+                    <span v-if="addr.kode_pos"> ({{ addr.kode_pos }})</span>
+                  </p>
+                  <small v-if="addr.catatan" class="customer-address-note">Catatan: {{ addr.catatan }}</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Riwayat Data Transaksi -->
+          <div class="admin-card-table-wrap" style="margin-bottom: 20px;">
+            <div class="card-table-header">
+              <div>
+                <h3 class="card-table-title">Data Transaksi Customer</h3>
+                <p class="card-table-subtitle">Daftar seluruh pesanan dan status pembayaran milik {{ selectedCustomer.name }}</p>
+              </div>
+              <span class="status-pill pink">{{ (selectedCustomer.transactions || []).length }} Transaksi</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>No. Invoice</th>
+                    <th>Tanggal</th>
+                    <th>Metode Pembayaran</th>
+                    <th>Kurir &amp; Resi</th>
+                    <th>Total Harga</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-if="!selectedCustomer.transactions || selectedCustomer.transactions.length === 0">
+                    <td colspan="7" class="admin-empty-row">
+                      Customer ini belum memiliki riwayat transaksi.
+                    </td>
+                  </tr>
+                  <tr v-for="trx in selectedCustomer.transactions" :key="trx.id">
+                    <td><strong>{{ trx.id }}</strong></td>
+                    <td>{{ trx.date }}</td>
+                    <td>{{ trx.metode_pembayaran || 'Transfer BCA' }}</td>
+                    <td>
+                      <div style="display:flex; flex-direction:column; gap:3px;">
+                        <span class="resi-badge">{{ trx.courier }}: <strong>{{ trx.trackingNo }}</strong></span>
+                        <small style="font-size:11px; color:#6B7280;">{{ trx.status_pengiriman || 'Sedang Dikemas' }}</small>
+                      </div>
+                    </td>
+                    <td><strong style="color:#F51487;">Rp {{ formatRupiah(trx.total) }}</strong></td>
+                    <td><span :class="['status-pill', trx.statusClass]">{{ trx.status }}</span></td>
+                    <td style="text-align: right;">
+                      <div style="display:flex; gap:6px; justify-content:flex-end;">
+                        <button
+                          type="button"
+                          class="btn-admin-pink-sm"
+                          @click="handleOrderAction(trx)"
+                        >
+                          🔍 Cek &amp; Resi
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline-sm"
+                          @click="openPrintReceiptModal(trx)"
+                        >
+                          🖨️ Slip
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Section: Data Barang yang Sudah Dibeli -->
+          <div class="admin-card-table-wrap">
+            <div class="card-table-header">
+              <div>
+                <h3 class="card-table-title">Data Barang yang Sudah Dibeli</h3>
+                <p class="card-table-subtitle">Rincian setiap produk yang pernah dibeli beserta total harga</p>
+              </div>
+              <span class="customer-total-pill">
+                Total Belanja: Rp {{ formatRupiah(selectedCustomer.totalSpent) }}
+              </span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>No. Invoice</th>
+                    <th>Tanggal</th>
+                    <th>Nama Barang</th>
+                    <th>Varian / Shade</th>
+                    <th>Qty</th>
+                    <th>Harga Satuan</th>
+                    <th style="text-align: right;">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-if="!selectedCustomer.purchasedItems || selectedCustomer.purchasedItems.length === 0">
+                    <td colspan="7" class="admin-empty-row">
+                      Belum ada data barang yang dibeli oleh customer ini.
+                    </td>
+                  </tr>
+                  <tr v-for="item in selectedCustomer.purchasedItems" :key="item.id">
+                    <td><strong>{{ item.kode_invoice }}</strong></td>
+                    <td>{{ item.tanggal }}</td>
+                    <td><strong>{{ item.nama_produk }}</strong></td>
+                    <td><span class="order-shade-pill">{{ item.shade }}</span></td>
+                    <td><strong>{{ item.qty }} PCS</strong></td>
+                    <td>Rp {{ formatRupiah(item.harga_satuan) }}</td>
+                    <td style="text-align: right;"><strong>Rp {{ formatRupiah(item.subtotal) }}</strong></td>
+                  </tr>
+                </tbody>
+                <tfoot v-if="selectedCustomer.purchasedItems && selectedCustomer.purchasedItems.length > 0">
+                  <tr class="customer-items-total-row">
+                    <td colspan="4"><strong>Total Keseluruhan ({{ selectedCustomer.totalItemsBought }} PCS dari {{ selectedCustomer.orderCount }} Transaksi)</strong></td>
+                    <td><strong>{{ selectedCustomer.totalItemsBought }} PCS</strong></td>
+                    <td></td>
+                    <td style="text-align: right;">
+                      <strong style="color:#F51487; font-size:15px;">Rp {{ formatRupiah(selectedCustomer.totalSpent) }}</strong>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. DAFTAR TABEL PELANGGAN -->
+        <div v-else class="admin-card-table-wrap">
           <div class="card-table-header">
             <div>
-              <h2 class="card-table-title">Data Pelanggan &amp; Member Terdaftar</h2>
-              <p class="card-table-subtitle">Data member lengkap dengan nomor telepon / WhatsApp yang diinput saat pendaftaran</p>
+              <h2 class="card-table-title">Data Pelanggan Terdaftar</h2>
+              <p class="card-table-subtitle">Daftar akun member yang mendaftar di website Koafy</p>
             </div>
             <button
               type="button"
@@ -1352,17 +1503,22 @@
             <table class="admin-table">
               <thead>
                 <tr>
-                  <th>ID Member</th>
+                  <th>ID</th>
                   <th>Nama Lengkap</th>
                   <th>Email</th>
-                  <th>No. WhatsApp / Telepon</th>
-                  <th>Tier Member</th>
+                  <th>WhatsApp</th>
+                  <th>Tier</th>
                   <th>Total Belanja</th>
                   <th>Terdaftar</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
               <tbody>
+                <tr v-if="customersList.length === 0">
+                  <td colspan="8" class="admin-empty-row">
+                    Belum ada pelanggan terdaftar. Akun baru yang mendaftar di toko akan tampil otomatis di sini.
+                  </td>
+                </tr>
                 <tr v-for="cust in customersList" :key="cust.id">
                   <td><strong>#{{ cust.id }}</strong></td>
                   <td>
@@ -1388,7 +1544,7 @@
                     <button
                       type="button"
                       class="btn-table-action"
-                      @click="$emit('toast', `Detail pelanggan ${cust.name}`)"
+                      @click="openCustomerDetail(cust)"
                     >
                       Detail
                     </button>
@@ -2166,7 +2322,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 const props = defineProps({
   isFlashSaleActive: {
@@ -2177,10 +2333,89 @@ const props = defineProps({
 
 const emit = defineEmits(['go-to-store', 'toast', 'update:isFlashSaleActive', 'admin-logout']);
 
+const TAB_TO_PATH = {
+  dashboard: '/admin',
+  orders: '/admin/Pesanan',
+  shipping: '/admin/PengirimanResi',
+  products: '/admin/ProdukKatalog',
+  customers: '/admin/DataPelanggan',
+  'flash-sale': '/admin/FlashSale',
+  vouchers: '/admin/VoucherPromo',
+  'homepage-banner': '/admin/BannerBeranda',
+  categories: '/admin/KategoriProduk',
+};
+
+function resolveTabFromPath(pathname = window.location.pathname) {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  const rest = clean.startsWith('/admin/') ? clean.slice('/admin/'.length) : '';
+  const slug = rest.split('/')[0] || '';
+  const map = {
+    '': 'dashboard',
+    dashboard: 'dashboard',
+    pesanan: 'orders',
+    orders: 'orders',
+    pengirimanresi: 'shipping',
+    'pengiriman-resi': 'shipping',
+    pengiriman: 'shipping',
+    shipping: 'shipping',
+    produkkatalog: 'products',
+    'produk-katalog': 'products',
+    produk: 'products',
+    products: 'products',
+    datapelanggan: 'customers',
+    'data-pelanggan': 'customers',
+    pelanggan: 'customers',
+    customers: 'customers',
+    flashsale: 'flash-sale',
+    'flash-sale': 'flash-sale',
+    voucherpromo: 'vouchers',
+    'voucher-promo': 'vouchers',
+    vouchers: 'vouchers',
+    bannerberanda: 'homepage-banner',
+    'banner-beranda': 'homepage-banner',
+    'homepage-banner': 'homepage-banner',
+    kategoriproduk: 'categories',
+    'kategori-produk': 'categories',
+    categories: 'categories',
+  };
+  return map[slug] || 'dashboard';
+}
+
+function resolveCustomerIdFromPath(pathname = window.location.pathname) {
+  const clean = pathname.replace(/\/+$/, '');
+  const parts = clean.split('/').filter(Boolean);
+  if (parts.length >= 3 && parts[0].toLowerCase() === 'admin' && ['datapelanggan', 'data-pelanggan', 'pelanggan', 'customers'].includes(parts[1].toLowerCase())) {
+    const idNum = parseInt(parts[2], 10);
+    return Number.isNaN(idNum) ? null : idNum;
+  }
+  return null;
+}
+
+function syncAdminTabFromUrl() {
+  if (window.location.pathname.toLowerCase().startsWith('/admin')) {
+    const nextTab = resolveTabFromPath(window.location.pathname);
+    currentTab.value = nextTab;
+    if (nextTab === 'customers') {
+      const cid = resolveCustomerIdFromPath(window.location.pathname);
+      if (cid) {
+        loadCustomerDetailById(cid);
+      } else {
+        selectedCustomer.value = null;
+        showCustomerPasswordHash.value = false;
+      }
+    } else {
+      selectedCustomer.value = null;
+      showCustomerPasswordHash.value = false;
+    }
+  }
+}
+
 const isMobileSidebarOpen = ref(false);
-const currentTab = ref('dashboard');
+const currentTab = ref(resolveTabFromPath());
 const adminSearch = ref('');
 const orderFilter = ref('all');
+const selectedCustomer = ref(null);
+const showCustomerPasswordHash = ref(false);
 
 const adminUser = ref(
   JSON.parse(localStorage.getItem('koafy_admin_user') || 'null') || {
@@ -2272,7 +2507,7 @@ const flashSaleItems = ref([
   {
     id: 'fs-1',
     name: 'Koafy Rose Hydrating Serum 50ml',
-    image: '/images/cat-serum-conseler.png',
+    image: '/images/categories/serum-conseler.png',
     originalPriceFormatted: 'Rp 320.000',
     flashPriceFormatted: 'Rp 150.000',
     discountPercent: 53,
@@ -2402,29 +2637,58 @@ function toggleFlashSaleMaster() {
 
 function selectTab(tabKey) {
   currentTab.value = tabKey;
+  selectedCustomer.value = null;
+  showCustomerPasswordHash.value = false;
   isMobileSidebarOpen.value = false;
   isNotifDropdownOpen.value = false;
+  const targetPath = TAB_TO_PATH[tabKey] || '/admin';
+  if (window.location.pathname !== targetPath) {
+    window.history.pushState(null, '', targetPath);
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function onImgError(e) {
+  if (e?.target && !e.target.dataset.fallbackApplied) {
+    e.target.dataset.fallbackApplied = '1';
+    e.target.src = '/images/product-butterbalm-duo.jpg';
+  }
+}
+
 const tabTitle = computed(() => {
+  if (currentTab.value === 'customers' && selectedCustomer.value) {
+    return 'Detail Data Customer';
+  }
   const map = {
-    'dashboard': 'Dashboard Ringkasan Toko',
-    'homepage-banner': 'Kelola Homepage & Banner Hero',
-    'faq': 'Kelola FAQ & Bantuan Pelanggan',
-    'flash-sale': 'Kelola Flash Sale & Countdown Promo',
-    'rating': 'Kelola Rating & Ulasan Bintang',
-    'instagram': 'Kelola Feed Instagram & Social Hub',
-    'video': 'Kelola Video & Reels Tutorial',
-    'products': 'Kelola Produk & Katalog (Database Barang)',
-    'categories': 'Kelola Kategori Produk',
-    'stock': 'Stok & Inventori Barang',
-    'orders': 'Transaksi, Verifikasi Pembayaran & Slip Resi',
-    'shipping': 'Penyiapan, Pengiriman & Input Resi Manual',
-    'customers': 'Data Pelanggan & WhatsApp Member',
-    'vouchers': 'Voucher & Diskon Promo',
+    'dashboard': 'Dashboard',
+    'homepage-banner': 'Banner Beranda',
+    'flash-sale': 'Flash Sale',
+    'products': 'Produk & Katalog',
+    'categories': 'Kategori Produk',
+    'orders': 'Pesanan & Pembayaran',
+    'shipping': 'Pengiriman & Resi',
+    'customers': 'Data Pelanggan',
+    'vouchers': 'Voucher & Promo',
   };
   return map[currentTab.value] || 'Dashboard Admin';
+});
+
+const tabSubtitle = computed(() => {
+  if (currentTab.value === 'customers' && selectedCustomer.value) {
+    return `Informasi akun, alamat pengiriman, riwayat transaksi, dan total belanja ${selectedCustomer.value.name}`;
+  }
+  const map = {
+    'dashboard': 'Ringkasan aktivitas penjualan, pesanan, dan katalog toko Koafy',
+    'homepage-banner': 'Atur gambar dan teks banner promo di halaman depan toko',
+    'flash-sale': 'Kelola produk, harga promo, dan kuota flash sale',
+    'products': 'Tambah, ubah, dan pantau stok produk yang tampil di toko',
+    'categories': 'Kelola daftar kategori produk resmi Koafy',
+    'orders': 'Verifikasi bukti transfer pelanggan dan ubah status pembayaran',
+    'shipping': 'Input nomor resi kurir dan cetak slip pengiriman 100×150 mm',
+    'customers': 'Daftar pelanggan dan nomor WhatsApp member terdaftar',
+    'vouchers': 'Kelola kode voucher potongan belanja untuk pelanggan',
+  };
+  return map[currentTab.value] || 'Panel Admin Koafy by HSK Secret';
 });
 
 // 1. Data Banner Slider
@@ -2823,9 +3087,9 @@ const productForm = ref({
   rekomendasi_tipe_kulit: 'Semua Jenis Kulit',
   image: '/images/product-butterbalm-duo.jpg',
   gambar_produk_1: '/images/product-butterbalm-duo.jpg',
-  gambar_produk_2: '/images/product-velvet-lip.jpg',
-  gambar_produk_3: '/images/product-multibalm-trio.jpg',
-  gambar_produk_4: '/images/product-pink-cream.jpg',
+  gambar_produk_2: '/images/product-lip-velvet.jpg',
+  gambar_produk_3: '/images/banner-koafy-trio.jpg',
+  gambar_produk_4: '/images/banner-healthy-barrier.jpg',
   shades: [],
 });
 
@@ -2919,27 +3183,7 @@ function calculateExpiry(expiredDateStr) {
   return { durationText, statusExpired };
 }
 
-const catalogProducts = ref([
-  {
-    id: 1,
-    name: 'Koafy Rose Hydrating Serum 50ml',
-    sku: 'KFY-SER-001',
-    category: 'Skincare',
-    normalPrice: 320000,
-    normalPriceFormatted: 'Rp 320.000',
-    discountPrice: 269000,
-    discountPriceFormatted: 'Rp 269.000',
-    stock: 45,
-    status: 'ACTIVE',
-    tglMasuk: '15-08-2026',
-    tglExpired: '15-08-2029',
-    masaBerlaku: '3 Thn, 0 Bln, 0 Hari',
-    statusExpired: 'SAFE',
-    image: '/images/categories/serum-conseler.png',
-    gambar_produk_1: '/images/categories/serum-conseler.png',
-    shades: [],
-  },
-]);
+const catalogProducts = ref([]);
 
 // Filter & Search Logic
 const filteredCatalogProducts = computed(() => {
@@ -3056,9 +3300,9 @@ function openAddProductModal() {
     rekomendasi_tipe_kulit: 'Semua Jenis Kulit',
     image: '/images/product-butterbalm-duo.jpg',
     gambar_produk_1: '/images/product-butterbalm-duo.jpg',
-    gambar_produk_2: '/images/product-velvet-lip.jpg',
-    gambar_produk_3: '/images/product-multibalm-trio.jpg',
-    gambar_produk_4: '/images/product-pink-cream.jpg',
+    gambar_produk_2: '/images/product-lip-velvet.jpg',
+    gambar_produk_3: '/images/banner-koafy-trio.jpg',
+    gambar_produk_4: '/images/banner-healthy-barrier.jpg',
     shades: [
       { nama_shade: '01 Rosewood Dew', kode_warna: '#C95B73', gambar_produk: '/images/product-butterbalm-duo.jpg' },
     ],
@@ -3164,12 +3408,12 @@ async function saveProductForm() {
 
 // 4. Data 6 Kategori
 const categoriesList = ref([
-  { name: 'Cushion', itemCount: 12, image: '/images/cat-cushion.png' },
-  { name: 'Liquid Pondation', itemCount: 8, image: '/images/cat-liquid-pondation.png' },
-  { name: 'Serum Conseler', itemCount: 6, image: '/images/cat-serum-conseler.png' },
-  { name: 'Lipbam', itemCount: 16, image: '/images/cat-lipbam.png' },
-  { name: 'Cleanser', itemCount: 7, image: '/images/cat-cleanser.png' },
-  { name: 'Masker', itemCount: 9, image: '/images/cat-masker.png' },
+  { name: 'Cushion', itemCount: 12, image: '/images/categories/cushion.png' },
+  { name: 'Liquid Pondation', itemCount: 8, image: '/images/categories/liquid-pondation.png' },
+  { name: 'Serum Conseler', itemCount: 6, image: '/images/categories/serum-conseler.png' },
+  { name: 'Lipbam', itemCount: 16, image: '/images/categories/lipbam.png' },
+  { name: 'Cleanser', itemCount: 7, image: '/images/categories/cleanser.png' },
+  { name: 'Masker', itemCount: 9, image: '/images/categories/masker.png' },
 ]);
 
 // 5. Data Voucher Promo
@@ -3182,7 +3426,95 @@ const vouchersList = ref([
 // 6. Data Pelanggan (Dikosongkan awalnya • diisi saat user registrasi)
 const customersList = ref([]);
 
+function getCustomerInitials(name) {
+  const parts = String(name || 'K').trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return parts[0].slice(0, 2).toUpperCase();
+}
+
+async function loadCustomerDetailById(customerId) {
+  if (!customerId) return;
+  const existing = customersList.value.find((c) => Number(c.id_customer) === Number(customerId));
+  if (existing) {
+    selectedCustomer.value = existing;
+  }
+
+  try {
+    const token = localStorage.getItem('koafy_admin_jwt') || '';
+    const res = await fetch(`/api/admin/customers/${customerId}`, {
+      headers: {
+        Accept: 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
+    const data = await res.json();
+    if (res.ok && data.success && data.customer) {
+      selectedCustomer.value = data.customer;
+    }
+  } catch (e) {
+    console.warn('Error fetching customer detail:', e);
+  }
+}
+
+function openCustomerDetail(cust) {
+  if (!cust) return;
+  showCustomerPasswordHash.value = false;
+  selectedCustomer.value = cust;
+  const targetPath = `/admin/DataPelanggan/${cust.id_customer}`;
+  if (window.location.pathname !== targetPath) {
+    window.history.pushState(null, '', targetPath);
+  }
+  loadCustomerDetailById(cust.id_customer);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeCustomerDetail() {
+  selectedCustomer.value = null;
+  showCustomerPasswordHash.value = false;
+  if (window.location.pathname !== '/admin/DataPelanggan') {
+    window.history.pushState(null, '', '/admin/DataPelanggan');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Live Dashboard Metrics (dihitung dari data aktual database)
+const paidOrdersCount = computed(() =>
+  recentOrders.value.filter((o) => {
+    const s = (o.status || '').toLowerCase();
+    return s.includes('berhasil') || s.includes('lunas') || s.includes('selesai');
+  }).length
+);
+
+const pendingOrdersCount = computed(() =>
+  recentOrders.value.filter((o) => {
+    const s = (o.status || '').toLowerCase();
+    return s.includes('menunggu') || s.includes('verifikasi');
+  }).length
+);
+
+const totalSalesAmount = computed(() =>
+  recentOrders.value
+    .filter((o) => {
+      const s = (o.status || '').toLowerCase();
+      return s.includes('berhasil') || s.includes('lunas') || s.includes('selesai');
+    })
+    .reduce((sum, o) => sum + (Number(o.total) || 0), 0)
+);
+
+const lowStockCount = computed(() =>
+  catalogProducts.value.filter((p) => (Number(p.stock) || 0) <= 5).length
+);
+
+const activeProductsCount = computed(() =>
+  catalogProducts.value.filter((p) => p.status === 'ACTIVE').length
+);
+
 onMounted(async () => {
+  syncAdminTabFromUrl();
+  window.addEventListener('popstate', syncAdminTabFromUrl);
+
   const token = localStorage.getItem('koafy_admin_jwt') || '';
   const headers = {
     Accept: 'application/json',
@@ -3204,7 +3536,7 @@ onMounted(async () => {
   try {
     const resProd = await fetch('/api/products', { headers });
     const dataProd = await resProd.json();
-    if (resProd.ok && dataProd.success && Array.isArray(dataProd.products) && dataProd.products.length > 0) {
+    if (resProd.ok && dataProd.success && Array.isArray(dataProd.products)) {
       catalogProducts.value = dataProd.products.map((p) => {
         const exp = calculateExpiry(p.tglExpired);
         return {
@@ -3228,5 +3560,9 @@ onMounted(async () => {
   } catch (e) {
     console.warn('Error fetching customers:', e);
   }
+});
+
+onUnmounted(() => {
+  window.removeEventListener('popstate', syncAdminTabFromUrl);
 });
 </script>

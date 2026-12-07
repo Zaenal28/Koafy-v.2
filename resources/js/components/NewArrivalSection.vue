@@ -185,7 +185,7 @@ let autoSlideInterval = null;
 const products = ref([
   {
     id: 'na-1',
-    brand: 'KOAFY PARIS',
+    brand: 'KOAFY',
     volume: '4.5 G',
     name: 'Koafy Crystal Butterbalm Tint — Rosewood Glow',
     rating: '4.9',
@@ -198,7 +198,7 @@ const products = ref([
   },
   {
     id: 'na-2',
-    brand: 'KOAFY PARIS',
+    brand: 'KOAFY',
     volume: '4.5 G',
     name: 'Koafy Crystal Butterbalm Tint — Berry Mauve',
     rating: '4.8',
@@ -211,7 +211,7 @@ const products = ref([
   },
   {
     id: 'na-3',
-    brand: 'HSK SECRET',
+    brand: 'KOAFY',
     volume: 'SET DUO',
     name: 'Koafy Velvet Lip & Precision Brush Set',
     rating: '5.0',
@@ -224,7 +224,7 @@ const products = ref([
   },
   {
     id: 'na-4',
-    brand: 'KOAFY PARIS',
+    brand: 'KOAFY',
     volume: '2 X 4.5 G',
     name: 'Koafy Crystal Butterbalm Duo Bundle',
     rating: '4.9',
@@ -237,7 +237,7 @@ const products = ref([
   },
   {
     id: 'na-5',
-    brand: 'KOAFY PARIS',
+    brand: 'KOAFY',
     volume: '3 SHADES',
     name: 'Koafy Soft-Square Multi Balm Trio Compact',
     rating: '4.9',

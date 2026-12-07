@@ -9,7 +9,7 @@
 
       <!-- LEFT COLUMN: Forms, Social Logins, and Switcher -->
       <div class="auth-form-column">
-        <!-- Top Nav: Logo & Back Button -->
+        <!-- Top Nav: Logo, Language Switcher & Back Button -->
         <div class="auth-top-nav">
           <a href="#home" class="auth-logo-link" @click.prevent="$emit('back-to-home')">
             <img
@@ -19,17 +19,39 @@
             />
           </a>
 
-          <button
-            type="button"
-            class="auth-back-btn"
-            aria-label="Kembali ke Beranda"
-            @click="$emit('back-to-home')"
-          >
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
-            </svg>
-            <span>Beranda</span>
-          </button>
+          <div class="auth-top-actions">
+            <!-- Language Filter Toggle (ID / EN) -->
+            <div class="auth-lang-switcher" role="group" aria-label="Pilih Bahasa">
+              <button
+                type="button"
+                class="auth-lang-btn"
+                :class="{ active: currentLang === 'id' }"
+                @click="setLanguage('id')"
+              >
+                ID
+              </button>
+              <button
+                type="button"
+                class="auth-lang-btn"
+                :class="{ active: currentLang === 'en' }"
+                @click="setLanguage('en')"
+              >
+                EN
+              </button>
+            </div>
+
+            <button
+              type="button"
+              class="auth-back-btn"
+              :aria-label="t('backToHome')"
+              @click="$emit('back-to-home')"
+            >
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span>{{ t('authHomeBtn') }}</span>
+            </button>
+          </div>
         </div>
 
         <!-- Form Center Content -->
@@ -37,15 +59,11 @@
           <!-- Heading & Subtitle -->
           <div class="auth-header-text">
             <h1 class="auth-main-title">
-              {{ isRegister ? 'Create Your Account' : 'Start Your Journey' }}
-              <span class="highlight-koafy">with Koafy</span>
+              {{ isRegister ? t('authRegisterTitle') : t('authLoginTitle') }}
+              <span class="highlight-koafy">{{ t('authWithKoafy') }}</span>
             </h1>
             <p class="auth-sub-title">
-              {{
-                isRegister
-                  ? 'Daftar akun baru untuk menikmati diskon eksklusif dan voucher member'
-                  : 'Enter your email and password for Koafy to continue'
-              }}
+              {{ isRegister ? t('authRegisterSubtitle') : t('authLoginSubtitle') }}
             </p>
           </div>
 
@@ -92,7 +110,7 @@
           <form v-if="!isRegister" class="auth-form" @submit.prevent="submitLogin">
             <!-- Email -->
             <div class="form-group">
-              <label for="login-email" class="form-label">Email*</label>
+              <label for="login-email" class="form-label">{{ t('authEmailLabel') }}</label>
               <div class="form-input-wrap">
                 <input
                   id="login-email"
@@ -108,13 +126,13 @@
             <!-- Password -->
             <div class="form-group">
               <div class="form-label-row">
-                <label for="login-password" class="form-label">Password*</label>
+                <label for="login-password" class="form-label">{{ t('authPasswordLabel') }}</label>
                 <a
                   href="#forgot"
                   class="form-link-muted"
-                  @click.prevent="$emit('toast', 'Instruksi reset password dikirim ke email')"
+                  @click.prevent="$emit('toast', t('authForgotToast'))"
                 >
-                  Forgot password?
+                  {{ t('authForgotPassword') }}
                 </a>
               </div>
               <div class="form-input-wrap">
@@ -123,7 +141,7 @@
                   v-model="loginForm.password"
                   :type="showPassword ? 'text' : 'password'"
                   required
-                  placeholder="min 8 chars"
+                  :placeholder="t('authPasswordPlaceholder')"
                   class="form-control"
                 />
                 <button
@@ -146,12 +164,12 @@
             <!-- Agreement Checkbox -->
             <label class="form-checkbox-row">
               <input v-model="loginForm.agreed" type="checkbox" required class="checkbox-pink" />
-              <span>I hereby agree to the <a href="#terms" class="form-link-pink" @click.prevent="$emit('toast', 'Membuka Syarat & Ketentuan Koafy')">Terms &amp; Conditions</a> of Koafy</span>
+              <span>{{ t('authAgreePrefix') }} <a href="#terms" class="form-link-pink" @click.prevent="$emit('toast', t('authTermsToast'))">{{ t('authTermsLink') }}</a> {{ t('authAgreeLoginSuffix') }}</span>
             </label>
 
             <!-- Submit Button -->
-            <button type="submit" class="btn-auth-submit">
-              Sign in
+            <button type="submit" class="btn-auth-submit" :disabled="isSubmitting">
+              {{ isSubmitting ? t('authSigningInBtn') : t('authSignInBtn') }}
             </button>
           </form>
 
@@ -161,14 +179,14 @@
           <form v-else class="auth-form" @submit.prevent="submitRegister">
             <!-- Full Name -->
             <div class="form-group">
-              <label for="reg-name" class="form-label">Nama Lengkap*</label>
+              <label for="reg-name" class="form-label">{{ t('authFullNameLabel') }}</label>
               <div class="form-input-wrap">
                 <input
                   id="reg-name"
                   v-model="registerForm.name"
                   type="text"
                   required
-                  placeholder="cth. Kayla Anindita"
+                  :placeholder="t('authFullNamePlaceholder')"
                   class="form-control"
                 />
               </div>
@@ -176,7 +194,7 @@
 
             <!-- Email -->
             <div class="form-group">
-              <label for="reg-email" class="form-label">Email*</label>
+              <label for="reg-email" class="form-label">{{ t('authEmailLabel') }}</label>
               <div class="form-input-wrap">
                 <input
                   id="reg-email"
@@ -191,7 +209,7 @@
 
             <!-- No Telepon / WhatsApp (REQUEST USER KHUSUS) -->
             <div class="form-group">
-              <label for="reg-phone" class="form-label">No. Telepon / WhatsApp*</label>
+              <label for="reg-phone" class="form-label">{{ t('authPhoneLabel') }}</label>
               <div class="form-input-wrap">
                 <span class="phone-prefix">+62</span>
                 <input
@@ -202,16 +220,16 @@
                   placeholder="812-3456-7890"
                   class="form-control with-prefix"
                 />
-                <span class="phone-icon-indicator" title="Terhubung untuk konfirmasi pesanan via WhatsApp">
+                <span class="phone-icon-indicator" title="WhatsApp">
                   💬
                 </span>
               </div>
-              <small class="form-hint">Nomor akan digunakan untuk notifikasi pesanan dan klaim voucher via WhatsApp</small>
+              <small class="form-hint">{{ t('authPhoneHint') }}</small>
             </div>
 
             <!-- Password -->
             <div class="form-group">
-              <label for="reg-password" class="form-label">Password*</label>
+              <label for="reg-password" class="form-label">{{ t('authPasswordLabel') }}</label>
               <div class="form-input-wrap">
                 <input
                   id="reg-password"
@@ -219,7 +237,7 @@
                   :type="showPassword ? 'text' : 'password'"
                   required
                   minlength="8"
-                  placeholder="min 8 chars"
+                  :placeholder="t('authPasswordPlaceholder')"
                   class="form-control"
                 />
                 <button
@@ -241,12 +259,12 @@
             <!-- Agreement Checkbox -->
             <label class="form-checkbox-row">
               <input v-model="registerForm.agreed" type="checkbox" required class="checkbox-pink" />
-              <span>Saya menyetujui <a href="#terms" class="form-link-pink" @click.prevent="$emit('toast', 'Membuka Syarat & Ketentuan Koafy')">Syarat &amp; Ketentuan</a> serta Kebijakan Privasi Koafy</span>
+              <span>{{ t('authAgreePrefix') }} <a href="#terms" class="form-link-pink" @click.prevent="$emit('toast', t('authTermsToast'))">{{ t('authTermsLink') }}</a> {{ t('authAgreeRegisterSuffix') }}</span>
             </label>
 
             <!-- Submit Button -->
             <button type="submit" class="btn-auth-submit" :disabled="isSubmitting">
-              {{ isSubmitting ? 'Memproses JWT...' : 'Daftar Akun Baru' }}
+              {{ isSubmitting ? t('authRegisteringBtn') : t('authRegisterBtn') }}
             </button>
           </form>
 
@@ -258,17 +276,17 @@
           <!-- Toggle Switcher: Login <-> Register -->
           <div class="auth-switch-footer">
             <span v-if="!isRegister">
-              Don't have an account?
-              <button type="button" class="auth-switch-btn" @click="toggleAuthMode(true)">Sign up</button>
+              {{ t('authNoAccount') }}
+              <button type="button" class="auth-switch-btn" @click="toggleAuthMode(true)">{{ t('authSignUpLink') }}</button>
             </span>
             <span v-else>
-              Already have an account?
-              <button type="button" class="auth-switch-btn" @click="toggleAuthMode(false)">Sign in</button>
+              {{ t('authHaveAccount') }}
+              <button type="button" class="auth-switch-btn" @click="toggleAuthMode(false)">{{ t('authSignInLink') }}</button>
             </span>
           </div>
 
-          <!-- Quick Admin Portal Link -->
-          <div style="text-align: center; margin-top: 12px;">
+          <!-- Quick Admin Portal Link (Di-hide sementara sesuai permintaan user) -->
+          <div v-if="showAdminPortalLink" style="text-align: center; margin-top: 12px;">
             <a
               href="/login/admin"
               style="font-size: 12px; color: #7A5B69; text-decoration: underline; font-weight: 600;"
@@ -280,7 +298,7 @@
 
           <!-- Bottom Copyright -->
           <p class="auth-copyright">
-            Copyright &copy; 2026 Koafy by HSK Secret. All rights reserved.
+            {{ t('authCopyright') }}
           </p>
         </div>
       </div>
@@ -296,12 +314,12 @@
         <!-- Top Text Header Overlay -->
         <div class="auth-hero-top-overlay">
           <h2 class="auth-hero-headline">
-            Guiding you to<br />better health &amp; glow
+            {{ t('authHeroHeadline1') }}<br />{{ t('authHeroHeadline2') }}
           </h2>
           <button
             type="button"
             class="auth-hero-close-btn"
-            aria-label="Tutup"
+            :aria-label="t('searchClose')"
             @click="$emit('back-to-home')"
           >
             ✕
@@ -310,16 +328,16 @@
 
         <!-- Bottom Story Glassmorphism Card (Ref Image 1 Style) -->
         <div class="auth-hero-story-card">
-          <h3 class="story-title">Kayla's Story</h3>
+          <h3 class="story-title">{{ t('authStoryTitle') }}</h3>
           <p class="story-quote">
-            "Formula Koafy Crystal Butterbalm benar-benar mengunci hidrasi bibir dan merawat skin barrier seharian tanpa rasa lengket."
+            {{ t('authStoryQuote') }}
           </p>
           <a
             href="#explore"
             class="story-action-link"
             @click.prevent="$emit('back-to-home')"
           >
-            <span>Explore Koafy Beauty</span>
+            <span>{{ t('authExploreLink') }}</span>
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
             </svg>
@@ -333,6 +351,7 @@
 
 <script setup>
 import { ref, watch } from 'vue';
+import { currentLang, setLanguage, t } from '../i18n.js';
 
 const props = defineProps({
   initialMode: {
@@ -346,6 +365,7 @@ const emit = defineEmits(['back-to-home', 'login-success', 'toast', 'switch-mode
 const isRegister = ref(props.initialMode === 'register');
 const showPassword = ref(false);
 const showSocialLogin = ref(false);
+const showAdminPortalLink = ref(false);
 const isSubmitting = ref(false);
 const authError = ref('');
 
