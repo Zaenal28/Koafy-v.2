@@ -95,7 +95,7 @@
                 <div class="delivery-btn-icon">📦</div>
                 <div class="delivery-btn-info">
                   <strong>Kirim ke Alamat</strong>
-                  <small>Ekspedisi J&amp;T, SiCepat, JNE, Instant</small>
+                  <small>Ekspedisi SiCepat (Estimasi 2 - 3 Hari)</small>
                 </div>
                 <span class="delivery-check-circle" :class="{ checked: deliveryType === 'shipping' }"></span>
               </button>
@@ -421,8 +421,8 @@
                 </div>
               </div>
 
-              <!-- Group 3: Kartu Kredit & Bayar di Tempat/Klinik -->
-              <div class="payment-group-box">
+              <!-- Group 3: Kartu Kredit & Bayar di Tempat/Klinik (Di-hide sementara sesuai permintaan user) -->
+              <div v-if="showDirectCardPayment" class="payment-group-box">
                 <span class="payment-group-title">Kartu &amp; Bayar Langsung</span>
                 <div class="payment-options-grid">
                   <div
@@ -500,8 +500,8 @@
                 </button>
               </div>
 
-              <!-- Available Quick Vouchers Pills -->
-              <div class="available-vouchers-list">
+              <!-- Available Quick Vouchers Pills (Di-hide sementara sesuai permintaan user) -->
+              <div v-if="showAvailableVouchers" class="available-vouchers-list">
                 <span class="vouchers-hint">Kupon Tersedia:</span>
                 <div class="vouchers-pills-row">
                   <button
@@ -570,8 +570,8 @@
               </span>
             </button>
 
-            <!-- Reassurance & Trust Badges -->
-            <div class="checkout-trust-box">
+            <!-- Reassurance & Trust Badges (Di-hide sementara sesuai permintaan user) -->
+            <div v-if="showTrustBadges" class="checkout-trust-box">
               <div class="trust-item">
                 <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
@@ -1182,41 +1182,28 @@ async function saveNewCheckoutAddress() {
   }
 }
 
-// Couriers Options
+// Couriers Options (Hanya SiCepat dengan estimasi 2 - 3 hari sampai)
 const courierOptions = [
-  { id: 'courier-1', code: 'J&T', name: 'J&T Express - Regular', eta: '2 - 3 Hari Kerja', price: 15000 },
-  { id: 'courier-2', code: 'SICEPAT', name: 'SiCepat BEST (Next Day)', eta: '1 Hari Sampai', price: 25000 },
-  { id: 'courier-3', code: 'JNE', name: 'JNE YES Express', eta: '1 - 2 Hari Kerja', price: 20000 },
-  { id: 'courier-4', code: 'INSTANT', name: 'Instant GoSend / Grab', eta: '2 - 4 Jam Tiba', price: 35000 },
-  { id: 'courier-5', code: 'ANTERAJA', name: 'Anteraja Regular Eco', eta: '2 - 3 Hari Kerja', price: 12000 },
+  { id: 'courier-sicepat', code: 'SICEPAT', name: 'SiCepat Express', eta: 'Estimasi 2 - 3 Hari Sampai', price: 15000 },
 ];
 const selectedCourier = ref(courierOptions[0]);
 
-// Clinic Branches for Self-Pickup
+// Clinic Branches for Self-Pickup (Hanya 1 pilihan: Kota CIANJUR - Keisha Skincare by HSK Secret)
 const clinicBranches = [
   {
-    id: 'clinic-jkt',
-    city: 'Jakarta Selatan',
-    name: 'Klinik Koafy Senopati Aesthetic',
-    address: 'Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan',
-    hours: '09.00 - 20.00 WIB',
-  },
-  {
-    id: 'clinic-bdg',
-    city: 'Bandung',
-    name: 'Klinik Koafy Riau Glow Boutique',
-    address: 'Jl. L.L.R.E Martadinata (Riau) No. 78, Cihapit, Bandung',
-    hours: '09.00 - 19.00 WIB',
-  },
-  {
-    id: 'clinic-sby',
-    city: 'Surabaya',
-    name: 'Klinik Koafy Gubeng Derma Center',
-    address: 'Jl. Raya Gubeng No. 32, Gubeng, Surabaya',
+    id: 'clinic-cianjur',
+    city: 'CIANJUR',
+    name: 'Keisha Skincare by HSK Secret',
+    address: 'Jl. Ir. H. Juanda No.85, Bojongherang, Kec. Cianjur, Kabupaten Cianjur, Jawa Barat 43216',
     hours: '09.00 - 20.00 WIB',
   },
 ];
 const selectedClinic = ref(clinicBranches[0]);
+
+// Visibility flags (di-hide sementara sesuai permintaan user)
+const showTrustBadges = ref(false);
+const showDirectCardPayment = ref(false);
+const showAvailableVouchers = ref(false);
 
 // Min pickup date: Tomorrow
 const tomorrowDate = new Date();
