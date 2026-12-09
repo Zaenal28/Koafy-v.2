@@ -881,7 +881,7 @@ function mapDbProduct(p) {
     subcategory,
     tagSub,
     brand: 'KOAFY',
-    volume: p.stock ? `Stok ${p.stock}` : '',
+    volume: '',
     name: p.name || p.nama_barang || 'Produk Koafy',
     rating: '4.9',
     reviews: 95 + ((Number(p.id) || 1) * 37) % 180,

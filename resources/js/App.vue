@@ -190,8 +190,13 @@
       />
     </transition>
 
-    <!-- Toast Feedback -->
-    <div id="koafy-toast" class="koafy-toast" :class="{ show: toastVisible }">
+    <!-- Toast Feedback (Posisi di atas tepat sesudah navbar) -->
+    <div
+      id="koafy-toast"
+      class="koafy-toast"
+      :class="{ show: toastVisible }"
+      :style="{ top: `${toastTopPx}px` }"
+    >
       {{ toastMessage }}
     </div>
   </div>
@@ -373,9 +378,26 @@ const cartTotalQty = computed(() =>
 
 const toastMessage = ref('');
 const toastVisible = ref(false);
+const toastTopPx = ref(100);
 let toastTimer = null;
 
+function updateToastTopOffset() {
+  if (typeof document === 'undefined') return;
+  const headerEl =
+    document.querySelector('.site-header') ||
+    document.querySelector('.admin-topbar');
+  if (headerEl) {
+    const rect = headerEl.getBoundingClientRect();
+    if (rect.height > 0 && rect.bottom > 0) {
+      toastTopPx.value = Math.round(rect.bottom) + 12;
+      return;
+    }
+  }
+  toastTopPx.value = 16;
+}
+
 function showToast(message) {
+  updateToastTopOffset();
   toastMessage.value = message;
   toastVisible.value = true;
   if (toastTimer) {

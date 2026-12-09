@@ -469,8 +469,26 @@
                   </td>
                   <td>
                     <div class="order-product-preview">
-                      <span>{{ order.items }}</span>
-                      <small v-if="order.shade" class="order-shade-pill">{{ order.shade }}</small>
+                      <template v-if="Array.isArray(order.items) && order.items.length">
+                        <div
+                          v-for="(it, idx) in order.items.slice(0, 2)"
+                          :key="idx"
+                          style="font-size: 13px; color: #111827; line-height: 1.4;"
+                        >
+                          <strong>{{ it.name || it.nama_produk }}</strong>
+                          <span style="color: #F51487; font-weight: 700; margin-left: 6px;">({{ it.qty || 1 }} pcs)</span>
+                        </div>
+                        <small
+                          v-if="order.items.length > 2"
+                          style="font-size: 11.5px; color: #6B7280;"
+                        >
+                          +{{ order.items.length - 2 }} produk lainnya
+                        </small>
+                      </template>
+                      <template v-else>
+                        <strong style="font-size: 13px; color: #111827;">{{ order.items_summary || '-' }}</strong>
+                        <small style="color: #F51487; font-weight: 700; font-size: 11.5px;">{{ order.total_qty || 1 }} pcs</small>
+                      </template>
                     </div>
                   </td>
                   <td>
@@ -2140,17 +2158,35 @@
               </button>
             </div>
 
-            <div v-if="managingOrder.nama_rekening_pengirim || managingOrder.bukti_transfer" style="background:#FFFFFF; border:1px solid #FCE4EC; border-radius:10px; padding:10px; display:flex; gap:12px; align-items:center;">
-              <img
+            <div v-if="managingOrder.nama_rekening_pengirim || managingOrder.bukti_transfer" class="proof-summary-row">
+              <button
                 v-if="managingOrder.bukti_transfer"
-                :src="managingOrder.bukti_transfer"
-                alt="Bukti Transfer"
-                style="width:70px; height:70px; object-fit:cover; border-radius:8px; border:1px solid #E5E7EB;"
-              />
-              <div style="font-size:12px;">
+                type="button"
+                class="proof-thumb-trigger"
+                title="Klik untuk memperbesar bukti pembayaran"
+                @click="openProofLightbox(managingOrder)"
+              >
+                <img
+                  :src="managingOrder.bukti_transfer"
+                  alt="Bukti Transfer"
+                  class="proof-thumb-img"
+                />
+                <span class="proof-thumb-zoom-hint">🔍 Zoom</span>
+              </button>
+              <div style="font-size:12px; flex:1;">
                 <div><strong>Rekening Pengirim:</strong> {{ managingOrder.nama_rekening_pengirim || managingOrder.buyer }}</div>
                 <div><strong>Bank Pengirim:</strong> {{ managingOrder.bank_pengirim || 'BCA' }}</div>
-                <span style="color:#16A34A; font-weight:700; font-size:11.5px;">✓ Bukti screenshot transfer terlampir</span>
+                <div style="display:flex; align-items:center; gap:10px; margin-top:6px; flex-wrap:wrap;">
+                  <span style="color:#16A34A; font-weight:700; font-size:11.5px;">✓ Bukti screenshot transfer terlampir</span>
+                  <button
+                    v-if="managingOrder.bukti_transfer"
+                    type="button"
+                    class="btn-zoom-proof-mini"
+                    @click="openProofLightbox(managingOrder)"
+                  >
+                    🔍 Perbesar Bukti
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -2164,8 +2200,9 @@
               <div>
                 <label class="form-label" style="font-size:11.5px;">Jasa Pengiriman / Kurir</label>
                 <select v-model="resiForm.jasa_pengiriman" class="form-control" style="background:#FFFFFF; height:38px;">
-                  <option value="J&T Express - Regular">J&amp;T Express - Regular</option>
+                  <option value="SiCepat Express">SiCepat Express</option>
                   <option value="SiCepat BEST (Next Day)">SiCepat BEST (Next Day)</option>
+                  <option value="J&T Express - Regular">J&amp;T Express - Regular</option>
                   <option value="JNE YES Express">JNE YES Express</option>
                   <option value="Anteraja Regular Eco">Anteraja Regular Eco</option>
                   <option value="Instant GoSend / Grab">Instant GoSend / Grab</option>
@@ -2278,7 +2315,7 @@
                 <div class="ps-prod-info">
                   <div class="ps-prod-title">{{ item.name || item.nama_produk }}</div>
                   <div class="ps-prod-variant">
-                    {{ formatProductSlug(item.name || item.nama_produk) }} &middot; {{ item.shade || 'Default' }}
+                    {{ formatProductSlug(item.name || item.nama_produk) }}<template v-if="cleanPackingSlipShade(item.shade)"> &middot; {{ cleanPackingSlipShade(item.shade) }}</template>
                   </div>
                 </div>
                 <div class="ps-prod-qty">{{ item.qty }}</div>
@@ -2289,7 +2326,7 @@
               <div class="ps-prod-info">
                 <div class="ps-prod-title">{{ printingOrder.items_summary || printingOrder.items }}</div>
                 <div class="ps-prod-variant">
-                  {{ formatProductSlug(printingOrder.items_summary || printingOrder.items) }} &middot; {{ printingOrder.shade || 'Default' }}
+                  {{ formatProductSlug(printingOrder.items_summary || printingOrder.items) }}<template v-if="cleanPackingSlipShade(printingOrder.shade)"> &middot; {{ cleanPackingSlipShade(printingOrder.shade) }}</template>
                 </div>
               </div>
               <div class="ps-prod-qty">{{ printingOrder.total_qty || 1 }}</div>
@@ -2315,6 +2352,50 @@
           <button type="button" class="btn-admin-pink" @click="triggerPrintSlip">
             🖨️ Cetak Resi (100 x 150 mm)
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL ADMIN 3: LIGHTBOX / ZOOM BUKTI PEMBAYARAN TRANSFER
+         ===================================================================== -->
+    <div
+      v-if="isProofLightboxOpen && proofLightboxData"
+      class="proof-lightbox-backdrop"
+      @click="closeProofLightbox"
+    >
+      <div class="proof-lightbox-card" @click.stop>
+        <div class="proof-lightbox-header">
+          <div class="proof-lightbox-meta">
+            <h3>🖼️ Bukti Pembayaran &middot; {{ proofLightboxData.id }}</h3>
+            <p>
+              Pengirim: <strong>{{ proofLightboxData.senderName }}</strong> ({{ proofLightboxData.bank }})
+              &middot; Total: <strong style="color:#F51487;">Rp {{ formatRupiah(proofLightboxData.total) }}</strong>
+            </p>
+          </div>
+          <div class="proof-lightbox-controls">
+            <button type="button" class="proof-zoom-btn" title="Perkecil" @click="zoomProofOut">−</button>
+            <span class="proof-zoom-level">{{ Math.round(proofZoomLevel * 100) }}%</span>
+            <button type="button" class="proof-zoom-btn" title="Perbesar" @click="zoomProofIn">+</button>
+            <button type="button" class="proof-zoom-btn" title="Reset Zoom" @click="resetProofZoom">Reset</button>
+            <button type="button" class="proof-zoom-btn" title="Tutup" @click="closeProofLightbox">✕</button>
+          </div>
+        </div>
+
+        <div class="proof-lightbox-viewport">
+          <img
+            :src="proofLightboxData.image"
+            alt="Bukti Transfer Pembayaran"
+            class="proof-lightbox-img"
+            :class="{ zoomed: proofZoomLevel > 1 }"
+            :style="{ transform: `scale(${proofZoomLevel})` }"
+            @click="toggleProofZoom"
+          />
+        </div>
+
+        <div class="proof-lightbox-footer">
+          <span>Klik gambar untuk zoom cepat (100% ↔ 180%) atau gunakan tombol + / − di atas</span>
+          <button type="button" class="btn-outline-sm" @click="closeProofLightbox">Tutup</button>
         </div>
       </div>
     </div>
@@ -2438,8 +2519,46 @@ const managingOrder = ref(null);
 const isPrintReceiptModalOpen = ref(false);
 const printingOrder = ref(null);
 
+const isProofLightboxOpen = ref(false);
+const proofLightboxData = ref(null);
+const proofZoomLevel = ref(1);
+
+function openProofLightbox(order) {
+  if (!order || !order.bukti_transfer) return;
+  proofLightboxData.value = {
+    id: order.id,
+    image: order.bukti_transfer,
+    senderName: order.nama_rekening_pengirim || order.buyer || '-',
+    bank: order.bank_pengirim || 'BCA',
+    total: order.total || 0,
+  };
+  proofZoomLevel.value = 1;
+  isProofLightboxOpen.value = true;
+}
+
+function closeProofLightbox() {
+  isProofLightboxOpen.value = false;
+  proofZoomLevel.value = 1;
+}
+
+function zoomProofIn() {
+  proofZoomLevel.value = Math.min(3, Number((proofZoomLevel.value + 0.3).toFixed(2)));
+}
+
+function zoomProofOut() {
+  proofZoomLevel.value = Math.max(0.6, Number((proofZoomLevel.value - 0.3).toFixed(2)));
+}
+
+function resetProofZoom() {
+  proofZoomLevel.value = 1;
+}
+
+function toggleProofZoom() {
+  proofZoomLevel.value = proofZoomLevel.value > 1 ? 1 : 1.8;
+}
+
 const resiForm = ref({
-  jasa_pengiriman: 'J&T Express - Regular',
+  jasa_pengiriman: 'SiCepat Express',
   no_resi: '',
   status_pengiriman: 'Dikirim',
 });
@@ -2855,6 +2974,17 @@ function formatProductSlug(name) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 28);
+}
+
+function cleanPackingSlipShade(shade) {
+  const cleaned = String(shade || '')
+    .replace(/[•·|\-\s]*stok\s*:?\s*\d+\s*(pcs)?/gi, '')
+    .replace(/^[•·|\-\s]+|[•·|\-\s]+$/g, '')
+    .trim();
+  if (!cleaned || cleaned.toLowerCase() === 'default' || cleaned.toLowerCase() === 'standar') {
+    return '';
+  }
+  return cleaned;
 }
 
 function isOrderPaidStatus(statusText) {

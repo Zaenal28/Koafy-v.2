@@ -167,7 +167,7 @@
         <!-- ===============================================================
              RIGHT COLUMN: Main Content Area (Multi-View without Popups)
              =============================================================== -->
-        <main class="profile-content-card">
+        <main ref="contentCardRef" class="profile-content-card">
 
           <!-- -------------------------------------------------------------
                VIEW 1: DAFTAR ALAMAT PENGIRIMAN (PERSIS GAMBAR REFERENSI 1)
@@ -356,8 +356,8 @@
                 ></textarea>
               </div>
 
-              <!-- 5. Kecamatan/Kota/Provinsi with Search Icon -->
-              <div class="form-field-group">
+              <!-- 5. Kecamatan/Kota/Provinsi with Live Autocomplete List (api-wilayah-indonesia-2026) -->
+              <div class="form-field-group wilayah-autocomplete-group">
                 <label for="addr-area" class="form-field-label">
                   Kecamatan/Kota/Provinsi <span class="required-asterisk">*</span>
                 </label>
@@ -367,40 +367,96 @@
                     v-model="addressFormData.area"
                     type="text"
                     required
-                    placeholder="Pilih Kecamatan/Kota/Provinsi"
+                    autocomplete="off"
+                    placeholder="Ketik nama kecamatan, kota, atau provinsi..."
                     class="form-field-input"
-                    list="area-suggestions"
+                    @focus="openAreaDropdown"
+                    @input="onAreaInput"
+                    @blur="closeAreaDropdown"
                   />
                   <span class="search-magnifier-icon" aria-hidden="true">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                   </span>
-                  <datalist id="area-suggestions">
-                    <option value="Kebayoran Baru, Jakarta Selatan, DKI Jakarta" />
-                    <option value="Tanah Abang, Jakarta Pusat, DKI Jakarta" />
-                    <option value="Setiabudi, Jakarta Selatan, DKI Jakarta" />
-                    <option value="Kelapa Gading, Jakarta Utara, DKI Jakarta" />
-                    <option value="Coblong, Kota Bandung, Jawa Barat" />
-                    <option value="Tegalsari, Kota Surabaya, Jawa Timur" />
-                    <option value="Banjarsari, Kota Surakarta, Jawa Tengah" />
-                    <option value="Kuta, Badung, Bali" />
-                  </datalist>
+                </div>
+
+                <!-- Dropdown List Kecamatan -->
+                <div v-if="isAreaDropdownOpen" class="wilayah-dropdown-list">
+                  <div v-if="isLoadingWilayah" class="wilayah-dropdown-empty">
+                    Memuat data wilayah Indonesia 2026...
+                  </div>
+                  <template v-else-if="filteredAreaOptions.length > 0">
+                    <button
+                      v-for="item in filteredAreaOptions"
+                      :key="item.id"
+                      type="button"
+                      class="wilayah-dropdown-item"
+                      @mousedown.prevent="selectWilayahItem(item)"
+                    >
+                      <div class="wilayah-item-main">
+                        <strong class="wilayah-item-kec">{{ item.k }}</strong>
+                        <span class="wilayah-item-sub">{{ item.c }}, {{ item.p }}</span>
+                      </div>
+                      <span v-if="item.z && item.z.length" class="wilayah-item-zip">
+                        {{ item.z.length > 1 ? `${item.z[0]}–${item.z[item.z.length - 1]}` : item.z[0] }}
+                      </span>
+                    </button>
+                  </template>
+                  <div v-else class="wilayah-dropdown-empty">
+                    {{ addressFormData.area?.trim() ? `Kecamatan "${addressFormData.area}" tidak ditemukan.` : 'Ketik minimal 1 huruf untuk mencari kecamatan...' }}
+                  </div>
                 </div>
               </div>
 
-              <!-- 6. Kode Pos -->
-              <div class="form-field-group">
+              <!-- 6. Kode Pos with Live Autocomplete List -->
+              <div class="form-field-group wilayah-autocomplete-group">
                 <label for="addr-postal" class="form-field-label">
                   Kode Pos
                 </label>
-                <input
-                  id="addr-postal"
-                  v-model="addressFormData.postalCode"
-                  type="text"
-                  placeholder="12110"
-                  class="form-field-input"
-                />
+                <div class="input-with-icon-wrap">
+                  <input
+                    id="addr-postal"
+                    v-model="addressFormData.postalCode"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Ketik kode pos (cth. 43216) atau pilih dari list"
+                    class="form-field-input"
+                    @focus="openPostalDropdown"
+                    @input="onPostalInput"
+                    @blur="closePostalDropdown"
+                  />
+                  <span class="search-magnifier-icon" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Dropdown List Kode Pos -->
+                <div v-if="isPostalDropdownOpen" class="wilayah-dropdown-list">
+                  <div v-if="isLoadingWilayah" class="wilayah-dropdown-empty">
+                    Memuat data kode pos...
+                  </div>
+                  <template v-else-if="filteredPostalOptions.length > 0">
+                    <button
+                      v-for="pItem in filteredPostalOptions"
+                      :key="`${pItem.id}-${pItem.code}`"
+                      type="button"
+                      class="wilayah-dropdown-item"
+                      @mousedown.prevent="selectPostalItem(pItem)"
+                    >
+                      <div class="wilayah-item-main">
+                        <strong class="wilayah-item-kec">{{ pItem.code }}</strong>
+                        <span class="wilayah-item-sub">{{ pItem.areaLabel }}</span>
+                      </div>
+                      <span v-if="pItem.isFromSelectedDistrict" class="wilayah-item-zip">Sesuai Kecamatan</span>
+                    </button>
+                  </template>
+                  <div v-else class="wilayah-dropdown-empty">
+                    {{ addressFormData.postalCode?.trim() ? `Kode pos "${addressFormData.postalCode}" tidak ditemukan.` : 'Pilih kecamatan atau ketik angka kode pos...' }}
+                  </div>
+                </div>
               </div>
 
               <!-- 7. Catatan untuk Kurir (Opsional) -->
@@ -894,6 +950,7 @@ const emit = defineEmits([
 
 const activeTab = ref(props.initialTab || 'addresses');
 const fileInputRef = ref(null);
+const contentCardRef = ref(null);
 
 watch(() => props.initialTab, (newTab) => {
   if (newTab) activeTab.value = newTab;
@@ -914,7 +971,14 @@ const currentTabTitle = computed(() => {
 
 function switchTab(tab) {
   activeTab.value = tab;
-  window.scrollTo({ top: 120, behavior: 'smooth' });
+  if (typeof window !== 'undefined' && window.innerWidth <= 992 && contentCardRef.value) {
+    setTimeout(() => {
+      const top = contentCardRef.value.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }, 50);
+  } else {
+    window.scrollTo({ top: 120, behavior: 'smooth' });
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -936,9 +1000,207 @@ const addressFormData = ref({
   isPrimary: false,
 });
 
+// ---------------------------------------------------------------------
+// DATA WILAYAH INDONESIA 2026 (KECAMATAN & KODE POS AUTOCOMPLETE)
+// Sumber: izzulabadi/api-wilayah-indonesia-2026 + Kode Pos Kemendagri
+// ---------------------------------------------------------------------
+const wilayahList = ref([]);
+const isLoadingWilayah = ref(false);
+const isAreaDropdownOpen = ref(false);
+const isPostalDropdownOpen = ref(false);
+const selectedWilayahItem = ref(null);
+let areaBlurTimer = null;
+let postalBlurTimer = null;
+
+async function ensureWilayahLoaded() {
+  if (wilayahList.value.length > 0 || isLoadingWilayah.value) return;
+  isLoadingWilayah.value = true;
+  try {
+    const res = await fetch('/data/wilayah-kecamatan-kodepos.json', {
+      headers: { Accept: 'application/json' },
+    });
+    if (res.ok) {
+      const raw = await res.json();
+      if (Array.isArray(raw)) {
+        wilayahList.value = raw.map((item) => ({
+          ...item,
+          _search: `${item.k} ${item.c} ${item.p} ${(item.z || []).join(' ')}`.toLowerCase(),
+          _kLower: (item.k || '').toLowerCase(),
+        }));
+      }
+    }
+  } catch (e) {
+    console.warn('Gagal memuat data wilayah:', e);
+  } finally {
+    isLoadingWilayah.value = false;
+  }
+}
+
+const filteredAreaOptions = computed(() => {
+  const q = (addressFormData.value.area || '').trim().toLowerCase();
+  if (!wilayahList.value.length) return [];
+  if (!q) {
+    return wilayahList.value.slice(0, 20);
+  }
+  const tokens = q.split(/[\s,]+/).filter(Boolean);
+  const startsWithMatches = [];
+  const otherMatches = [];
+
+  for (let i = 0; i < wilayahList.value.length; i++) {
+    const item = wilayahList.value[i];
+    let ok = true;
+    for (let j = 0; j < tokens.length; j++) {
+      if (!item._search.includes(tokens[j])) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) {
+      if (item._kLower.startsWith(tokens[0])) {
+        startsWithMatches.push(item);
+      } else {
+        otherMatches.push(item);
+      }
+      if (startsWithMatches.length >= 25) break;
+    }
+  }
+  return startsWithMatches.concat(otherMatches).slice(0, 25);
+});
+
+const filteredPostalOptions = computed(() => {
+  const q = (addressFormData.value.postalCode || '').trim().toLowerCase();
+  const results = [];
+  const seen = new Set();
+
+  // 1. Jika kecamatan sudah dipilih, tampilkan semua kode pos dari kecamatan tersebut terlebih dahulu
+  const sel = selectedWilayahItem.value;
+  if (sel && Array.isArray(sel.z) && sel.z.length > 0) {
+    const selAreaLabel = `${sel.k}, ${sel.c}, ${sel.p}`;
+    const isExactSelectedCode = sel.z.includes(q);
+    for (const code of sel.z) {
+      if (!q || isExactSelectedCode || code.includes(q)) {
+        const key = `${sel.id}-${code}`;
+        seen.add(key);
+        results.push({
+          id: sel.id,
+          code,
+          areaLabel: selAreaLabel,
+          wilayahItem: sel,
+          isFromSelectedDistrict: true,
+        });
+      }
+    }
+  }
+
+  // 2. Cari kode pos di seluruh Indonesia jika user mengetik kata kunci / angka kode pos
+  if (q && wilayahList.value.length > 0 && results.length < 25) {
+    for (let i = 0; i < wilayahList.value.length; i++) {
+      const item = wilayahList.value[i];
+      if (!item.z || item.z.length === 0) continue;
+      const areaLabel = `${item.k}, ${item.c}, ${item.p}`;
+      const matchText = item._search.includes(q);
+
+      for (let j = 0; j < item.z.length; j++) {
+        const code = item.z[j];
+        if (code.includes(q) || matchText) {
+          const key = `${item.id}-${code}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            results.push({
+              id: item.id,
+              code,
+              areaLabel,
+              wilayahItem: item,
+              isFromSelectedDistrict: false,
+            });
+            if (results.length >= 25) return results;
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Jika belum pilih kecamatan dan kolom kode pos kosong, tampilkan contoh awal
+  if (!q && results.length === 0 && wilayahList.value.length > 0) {
+    for (let i = 0; i < wilayahList.value.length && results.length < 15; i++) {
+      const item = wilayahList.value[i];
+      if (item.z && item.z.length > 0) {
+        results.push({
+          id: item.id,
+          code: item.z[0],
+          areaLabel: `${item.k}, ${item.c}, ${item.p}`,
+          wilayahItem: item,
+          isFromSelectedDistrict: false,
+        });
+      }
+    }
+  }
+
+  return results;
+});
+
+function openAreaDropdown() {
+  if (areaBlurTimer) clearTimeout(areaBlurTimer);
+  ensureWilayahLoaded();
+  isAreaDropdownOpen.value = true;
+}
+
+function onAreaInput() {
+  selectedWilayahItem.value = null;
+  ensureWilayahLoaded();
+  isAreaDropdownOpen.value = true;
+}
+
+function closeAreaDropdown() {
+  areaBlurTimer = setTimeout(() => {
+    isAreaDropdownOpen.value = false;
+  }, 160);
+}
+
+function selectWilayahItem(item) {
+  if (areaBlurTimer) clearTimeout(areaBlurTimer);
+  selectedWilayahItem.value = item;
+  addressFormData.value.area = `${item.k}, ${item.c}, ${item.p}`;
+  isAreaDropdownOpen.value = false;
+
+  if (Array.isArray(item.z) && item.z.length > 0) {
+    addressFormData.value.postalCode = item.z[0];
+  }
+}
+
+function openPostalDropdown() {
+  if (postalBlurTimer) clearTimeout(postalBlurTimer);
+  ensureWilayahLoaded();
+  isPostalDropdownOpen.value = true;
+}
+
+function onPostalInput() {
+  ensureWilayahLoaded();
+  isPostalDropdownOpen.value = true;
+}
+
+function closePostalDropdown() {
+  postalBlurTimer = setTimeout(() => {
+    isPostalDropdownOpen.value = false;
+  }, 160);
+}
+
+function selectPostalItem(pItem) {
+  if (postalBlurTimer) clearTimeout(postalBlurTimer);
+  addressFormData.value.postalCode = pItem.code;
+  if (pItem.wilayahItem) {
+    selectedWilayahItem.value = pItem.wilayahItem;
+    addressFormData.value.area = pItem.areaLabel;
+  }
+  isPostalDropdownOpen.value = false;
+}
+
 function openAddAddressPage() {
   isEditingAddress.value = false;
   editingAddressId.value = null;
+  selectedWilayahItem.value = null;
+  isAreaDropdownOpen.value = false;
+  isPostalDropdownOpen.value = false;
   addressFormData.value = {
     label: 'Rumah Utama',
     phone: props.user.phone || '',
@@ -949,6 +1211,7 @@ function openAddAddressPage() {
     notes: '',
     isPrimary: addresses.value.length === 0,
   };
+  ensureWilayahLoaded();
   activeTab.value = 'address-form';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
@@ -956,12 +1219,18 @@ function openAddAddressPage() {
 function openEditAddressPage(addr) {
   isEditingAddress.value = true;
   editingAddressId.value = addr.id;
+  selectedWilayahItem.value = null;
+  isAreaDropdownOpen.value = false;
+  isPostalDropdownOpen.value = false;
   addressFormData.value = { ...addr };
+  ensureWilayahLoaded();
   activeTab.value = 'address-form';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }
 
 function cancelAddressForm() {
+  isAreaDropdownOpen.value = false;
+  isPostalDropdownOpen.value = false;
   activeTab.value = 'addresses';
   window.scrollTo({ top: 120, behavior: 'smooth' });
 }

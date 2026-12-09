@@ -1016,29 +1016,45 @@ button {
   background: var(--koafy-pink-dark);
 }
 
-/* Toast Notification */
+/* Toast Notification (Top below navbar, responsive on Desktop & Mobile) */
 .koafy-toast {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  top: 100px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
   background: #2D121E;
   color: var(--white);
   border-left: 4px solid var(--koafy-pink);
-  padding: 13px 20px;
+  padding: 12px 18px;
   border-radius: 12px;
   font-size: 13.5px;
   font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 24px));
+  word-break: break-word;
   box-shadow: 0 14px 32px rgba(45, 18, 30, 0.25);
-  z-index: 100;
+  z-index: 2500;
   opacity: 0;
-  transform: translateY(16px);
+  transform: translate(-50%, -14px);
   pointer-events: none;
-  transition: all 0.28s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, top 0.15s ease;
 }
 
 .koafy-toast.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  .koafy-toast {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    max-width: calc(100vw - 24px);
+    border-radius: 10px;
+  }
 }
 
 /* =====================================================================
@@ -7950,14 +7966,17 @@ button {
 
 .profile-layout-grid {
   display: grid;
-  grid-template-columns: 290px 1fr;
+  grid-template-columns: 290px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
 
 @media (max-width: 992px) {
   .profile-layout-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -12834,6 +12853,1072 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   WILAYAH KECAMATAN & KODE POS AUTOCOMPLETE DROPDOWN (/profile)
+   ========================================================================= */
+.wilayah-autocomplete-group {
+  position: relative;
+}
+
+.wilayah-dropdown-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  max-height: 260px;
+  overflow-y: auto;
+  background-color: #FFFFFF;
+  border: 1.5px solid #F3D1E2;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(45, 16, 28, 0.12);
+  padding: 6px;
+}
+
+.wilayah-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wilayah-dropdown-item:hover {
+  background-color: #FFF4F9;
+}
+
+.wilayah-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wilayah-item-kec {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1F2937;
+  line-height: 1.3;
+}
+
+.wilayah-item-sub {
+  font-size: 12px;
+  color: #6B7280;
+  line-height: 1.3;
+}
+
+.wilayah-item-zip {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #F51487;
+  background-color: #FFF0F6;
+  border: 1px solid #FBCFE8;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.wilayah-dropdown-empty {
+  padding: 16px 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #9CA3AF;
+}
+
+/* =========================================================================
+   ADMIN TRANSFER PROOF LIGHTBOX / ZOOM MODAL
+   ========================================================================= */
+.proof-summary-row {
+  background-color: #FFFFFF;
+  border: 1px solid #FCE4EC;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.proof-thumb-trigger {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  padding: 0;
+  border: 1.5px solid #F3D1E2;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #FFF5F9;
+  cursor: zoom-in;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.proof-thumb-trigger:hover {
+  transform: scale(1.04);
+  border-color: #F51487;
+  box-shadow: 0 6px 16px rgba(245, 20, 135, 0.22);
+}
+
+.proof-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.proof-thumb-zoom-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.72);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 4px;
+  letter-spacing: 0.02em;
+}
+
+.btn-zoom-proof-mini {
+  border: 1px solid #FBCFE8;
+  background-color: #FFF0F6;
+  color: #D36279;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-zoom-proof-mini:hover {
+  background-color: #F51487;
+  border-color: #F51487;
+  color: #FFFFFF;
+}
+
+.proof-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.proof-lightbox-card {
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  background-color: #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.proof-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  background-color: #FAFAFB;
+  flex-wrap: wrap;
+}
+
+.proof-lightbox-meta h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.proof-lightbox-meta p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.proof-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proof-zoom-btn {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  background-color: #FFFFFF;
+  color: #374151;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.proof-zoom-btn:hover {
+  border-color: #F51487;
+  color: #F51487;
+  background-color: #FFF5F9;
+}
+
+.proof-zoom-level {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  min-width: 44px;
+  text-align: center;
+}
+
+.proof-lightbox-viewport {
+  flex: 1;
+  overflow: auto;
+  background-color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: 340px;
+  max-height: calc(92vh - 120px);
+}
+
+.proof-lightbox-img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+  cursor: zoom-in;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.proof-lightbox-img.zoomed {
+  cursor: zoom-out;
+}
+
+.proof-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #FAFAFB;
+  border-top: 1px solid #F1F5F9;
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* =========================================================================
+   ANDROID & iOS MOBILE RESPONSIVE POLISH (ALL PAGES • ZERO HORIZONTAL OVERFLOW)
+   ========================================================================= */
+html,
+body,
+#app,
+main {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent CSS Grid children from pushing 1fr tracks beyond 100vw */
+.profile-layout-grid > *,
+.cart-layout-split > *,
+.catalog-layout-grid > *,
+.checkout-layout-grid > *,
+.detail-grid > *,
+.flash-sale-layout > *,
+.auth-grid-container > *,
+.footer-top-grid > *,
+.customer-info-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 992px) {
+  .profile-layout-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 14px;
+  }
+
+  .catalog-layout-grid,
+  .checkout-layout-grid,
+  .detail-grid,
+  .cart-layout-split,
+  .flash-sale-layout,
+  .auth-grid-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .profile-sidebar-card,
+  .profile-content-card,
+  .checkout-sticky-card {
+    position: static;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Ensure Barang yang Dibeli status filter tabs wrap cleanly instead of clipping horizontally */
+  .order-status-tabs {
+    display: flex;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Prevent iOS Safari automatic zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* 1. Announcement Bar & Header Navbar (Fits 360px Android & 375px-430px iOS) */
+  .announcement-bar {
+    font-size: 11.5px;
+    padding: 7px 0;
+  }
+
+  .header-container {
+    height: 60px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .header-left {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .mobile-trigger {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-img {
+    height: 30px;
+  }
+
+  .header-actions {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .icon-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .lang-pill-btn {
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+
+  .lang-pill-btn .flag-icon-svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .icon-btn.profile-logged-in {
+    padding: 3px 7px;
+    min-width: 44px;
+    border-radius: 10px;
+    gap: 1px;
+  }
+
+  .icon-btn.profile-logged-in svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .profile-greeting-label {
+    font-size: 10px;
+    max-width: 66px;
+  }
+
+  .profile-popover {
+    right: 0;
+    width: min(195px, calc(100vw - 24px));
+  }
+
+  /* 2. Profile Page (/profile, /orders — Beranda / Akun Saya / Barang yang Dibeli) */
+  .user-profile-page {
+    padding: 12px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .user-profile-container {
+    padding: 0 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .profile-breadcrumb {
+    font-size: 11.5px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 5px;
+    line-height: 1.4;
+  }
+
+  .profile-layout-grid {
+    gap: 12px;
+  }
+
+  /* Compact Android/iOS Profile Header Card */
+  .profile-sidebar-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .profile-avatar-wrapper {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 8px;
+  }
+
+  .avatar-camera-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .avatar-camera-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .profile-user-name {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .profile-user-email {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .profile-tier-badge {
+    font-size: 10px;
+    padding: 3px 10px;
+    margin-bottom: 12px;
+  }
+
+  .sidebar-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .btn-sidebar-outline {
+    padding: 8px 8px;
+    font-size: 11.5px;
+    border-radius: 10px;
+    gap: 5px;
+  }
+
+  .btn-sidebar-outline svg,
+  .btn-sidebar-primary svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .btn-sidebar-primary {
+    grid-column: 1 / -1;
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .sidebar-nav-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .sidebar-nav-item {
+    padding: 8px 9px;
+    font-size: 11.5px;
+    gap: 6px;
+    border-radius: 10px;
+    border: 1px solid #F3E5ED;
+    background: #FFFBFD;
+  }
+
+  .sidebar-nav-item .nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sidebar-nav-item .nav-badge {
+    font-size: 10px;
+    padding: 1px 6px;
+  }
+
+  .sidebar-nav-item.logout-item {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: 2px;
+    padding: 8px 10px;
+    border: 1px dashed #F1DDE7;
+    background: #FFF7FA;
+  }
+
+  /* Profile Right Content Card & Barang yang Dibeli View */
+  .profile-content-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+    min-height: auto;
+  }
+
+  .content-header-row {
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .content-header-left {
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .location-pin-icon {
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .content-title {
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+
+  .btn-add-address {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 14px;
+    font-size: 12.5px;
+  }
+
+  .order-status-tabs {
+    display: flex;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    width: 100%;
+    max-width: 100%;
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .status-pill-btn {
+    padding: 6px 11px;
+    font-size: 11.5px;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+
+  .orders-list {
+    gap: 12px;
+  }
+
+  .order-card {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .order-card-header {
+    gap: 6px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .order-meta-info {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+
+  .courier-badge {
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+
+  .order-status-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+
+  .order-item-row {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .order-item-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .order-item-details {
+    min-width: 0;
+  }
+
+  .order-item-name {
+    font-size: 13px;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .order-item-meta {
+    font-size: 11.5px;
+  }
+
+  .order-item-price {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .order-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .order-total-amount {
+    font-size: 12.5px;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .order-total-amount strong {
+    font-size: 14.5px;
+  }
+
+  .order-action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .btn-order-outline,
+  .btn-order-primary {
+    width: 100%;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  .address-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+
+  .address-label-title {
+    font-size: 14.5px;
+  }
+
+  .address-phone,
+  .address-full {
+    font-size: 12.5px;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .wishlist-thumb-placeholder {
+    height: 125px;
+  }
+
+  .wishlist-card-content {
+    padding: 10px;
+  }
+
+  .wishlist-item-title {
+    font-size: 12.5px;
+  }
+
+  .wishlist-price {
+    font-size: 13px;
+  }
+
+  .cart-row-card {
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .form-buttons-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-submit-address,
+  .btn-cancel-address {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 3. Home Page Sections (Hero, Categories, Flash Sale, New Arrival, Story, Footer) */
+  .hero-stage-container {
+    padding: 0 12px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .flash-products-track,
+  .arrival-track {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  .footer-top-grid,
+  .story-split-grid,
+  .makeup-story-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 22px;
+  }
+
+  /* 4. All Products Catalog Page (/products) */
+  .all-products-page {
+    padding: 12px 0 calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .all-products-container {
+    padding: 0 12px;
+  }
+
+  .products-header-banner {
+    padding: 16px 14px;
+    border-radius: 16px;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .banner-title {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .banner-subtitle {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .banner-stat-chip {
+    padding: 8px 14px;
+  }
+
+  .catalog-products-grid,
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .card-info-box {
+    padding: 10px;
+  }
+
+  .card-product-title {
+    font-size: 13px;
+  }
+
+  .card-current-price {
+    font-size: 13.5px;
+  }
+
+  .card-action-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-card-add-cart,
+  .btn-card-quick-view {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+
+  /* 5. Product Detail Page */
+  .product-detail-container {
+    padding: 12px 12px calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .detail-actions-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .detail-actions-row > button {
+    width: 100%;
+  }
+
+  /* 6. Checkout Page (/checkout) */
+  .checkout-page-wrapper {
+    padding: 12px 0 calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .checkout-container {
+    padding: 0 12px;
+  }
+
+  .checkout-breadcrumb {
+    font-size: 11.5px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .checkout-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .checkout-main-title {
+    font-size: 23px;
+    line-height: 1.25;
+  }
+
+  .checkout-sub-title {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .checkout-security-badge {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .checkout-card,
+  .checkout-sticky-card {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .delivery-type-tabs,
+  .couriers-grid,
+  .clinics-grid,
+  .payment-options-grid,
+  .clinic-pickup-form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .checkout-item-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .checkout-item-subtotal {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px dashed #F1DDE7;
+    text-align: left;
+  }
+
+  .checkout-modal-card,
+  .success-modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 16px;
+  }
+
+  .success-modal-card {
+    padding: 18px 14px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .success-actions-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .success-actions-row > button {
+    width: 100%;
+  }
+
+  /* 7. Auth Pages (/login, /register) */
+  .auth-banner-column {
+    min-height: 220px !important;
+    max-height: 260px;
+  }
+
+  .auth-form-column {
+    padding: 14px 14px 32px;
+  }
+
+  .auth-top-nav {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .auth-logo-img {
+    height: 28px;
+  }
+
+  .auth-back-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .auth-main-title {
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .auth-sub-title {
+    font-size: 12.5px;
+  }
+
+  /* 8. Side Drawers & Compact Mobile Floating WhatsApp FAB */
+  .side-drawer {
+    width: min(390px, 100vw);
+    max-width: 100vw;
+  }
+
+  .floating-chat-container {
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .floating-chat-pill-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+    box-shadow: 0 6px 20px rgba(245, 20, 135, 0.42);
+  }
+
+  .floating-chat-label {
+    display: none;
+  }
+
+  .floating-pulse-badge {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 9px;
+    height: 9px;
+    background-color: #22C55E;
+    border: 1.5px solid #FFFFFF;
+  }
+
+  .chat-popup-card {
+    width: calc(100vw - 24px);
+    max-width: 350px;
+    right: 0;
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-container {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .brand-logo-img {
+    height: 26px;
+  }
+
+  .icon-btn {
+    width: 31px;
+    height: 31px;
+  }
+
+  .lang-pill-btn {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+
+  .profile-greeting-label {
+    max-width: 52px;
+    font-size: 9.5px;
+  }
+
+  .sidebar-nav-item {
+    padding: 7px 7px;
+    font-size: 11px;
+  }
+}
+
+
+
+
 
 
 
